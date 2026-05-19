@@ -1,0 +1,347 @@
+/* ============================================
+   CMS EDITOR VARIABLES
+   
+   This file defines CSS custom properties (design tokens)
+   that are used throughout the CMS editor. These tokens
+   provide a centralized way to manage colors, spacing,
+   and other design values.
+   
+   Usage in other CSS files:
+   color: var(--royal-blue);
+   background: var(--parchment);
+   
+   ============================================ */
+
+/* 
+   ==========================================================================
+   BRAND COLORS
+   Primary brand colors used throughout the CMS editor
+   ========================================================================== */
+
+/* --royal-blue
+   Primary brand color - used for:
+   - Links and navigation
+   - Active tab indicators
+   - Primary buttons
+   - Headings
+   Hex: #122560 (RGB: 18, 37, 96) */
+:root {
+  --royal-blue: #122560;
+}
+
+/* --parchment
+   Secondary brand color - used for:
+   - Hover backgrounds
+   - Accent backgrounds
+   - Decorative elements
+   Hex: #E1CFBF (RGB: 225, 207, 191) */
+:root {
+  --parchment: #E1CFBF;
+}
+
+/* --color-primary
+   Alias for primary color - used for:
+   - Primary actions and buttons
+   - Focus states
+   - Active elements
+   Same value as --royal-blue (#122560) */
+:root {
+  --color-primary: #122560;
+}
+
+/* --color-accent
+   Accent color for call-to-action elements - used for:
+   - Danger buttons
+   - Delete actions
+   - Warning states
+   - Accent highlights
+   Hex: #5b0a14 (RGB: 91, 10, 20) */
+:root {
+  --color-accent: #5b0a14;
+}
+
+/* --white
+   Pure white color - used for:
+   - White backgrounds
+   - Text on dark backgrounds
+   - Card backgrounds
+   Hex: #ffffff (RGB: 255, 255, 255) */
+:root {
+  --white: #ffffff;
+}
+
+/* --text-dark
+   Primary text color - used for:
+   - Body text
+   - Paragraph text
+   - Form labels
+   - Default text color
+   Hex: #2B1B12 (RGB: 43, 27, 18) */
+:root {
+  --text-dark: #2B1B12;
+}
+
+/* --deep-red
+   Deep red accent - used for:
+   - Delete buttons
+   - Error states
+   - Accent highlights
+   Same value as --color-accent (#5b0a14) */
+:root {
+  --deep-red: #5b0a14;
+}
+
+/* 
+   ==========================================================================
+   LAYOUT VARIABLES
+   Panel widths and layout dimensions
+   ========================================================================== */
+
+/* --border
+   Default border color - used for:
+   - Panel borders
+   - Input borders
+   - Card borders
+   Hex: #dddddd (RGB: 221, 221, 221) */
+:root {
+  --border: #dddddd;
+}
+
+/* --card-bg
+   Semi-transparent card background - used for:
+   - Section cards
+   - Modal backgrounds
+   - Overlay backgrounds
+   RGBA: 248, 237, 228 at 75% opacity */
+:root {
+  --card-bg: rgba(248, 237, 228, 0.75);
+}
+
+/* --left-panel
+   Width of the left panel (element library) - used for:
+   - .left-panel width
+   - Editor layout calculations
+   Value: 22% */
+:root {
+  --left-panel: 22%;
+}
+
+/* --right-panel
+   Width of the right panel (properties) - used for:
+   - .right-panel width
+   - Editor layout calculations
+   Value: 40% */
+:root {
+  --right-panel: 40%;
+}
+
+/* 
+   ==========================================================================
+   SHADOW VARIABLES
+   Box shadow values for depth and elevation
+   ========================================================================== */
+
+/* --shadow-sm
+   Small shadow for subtle elevation - used for:
+   - Small cards
+   - Tooltips
+   Value: 0 1px 2px rgba(0, 0, 0, 0.1) */
+:root {
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* --shadow-md
+   Medium shadow for cards and panels - used for:
+   - Modals
+   - Dropdowns
+   - Floating elements
+   Value: 0 4px 6px rgba(0, 0, 0, 0.1) */
+:root {
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* --shadow-lg
+   Large shadow for overlays - used for:
+   - Modal overlays
+   - Full-screen overlays
+   Value: 0 20px 60px rgba(0, 0, 0, 0.3) */
+:root {
+  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* 
+   ==========================================================================
+   SPACING VARIABLES
+   Common spacing values
+   ========================================================================== */
+
+/* --spacing-xs
+   Extra small spacing - used for:
+   - Icon padding
+   - Tight spacing
+   Value: 4px */
+:root {
+  --spacing-xs: 4px;
+}
+
+/* --spacing-sm
+   Small spacing - used for:
+   - Button padding
+   - Small gaps
+   Value: 8px */
+:root {
+  --spacing-sm: 8px;
+}
+
+/* --spacing-md
+   Medium spacing - used for:
+   - Form padding
+   - Card padding
+   Value: 12px */
+:root {
+  --spacing-md: 12px;
+}
+
+/* --spacing-lg
+   Large spacing - used for:
+   - Section margins
+   - Panel gaps
+   Value: 16px */
+:root {
+  --spacing-lg: 16px;
+}
+
+/* --spacing-xl
+   Extra large spacing - used for:
+   - Section spacing
+   - Container padding
+   Value: 20px */
+:root {
+  --spacing-xl: 20px;
+}
+
+/* --spacing-2xl
+   Double extra large spacing - used for:
+   - Major section gaps
+   - Page padding
+   Value: 40px */
+:root {
+  --spacing-2xl: 40px;
+}
+
+/* 
+   ==========================================================================
+   BORDER RADIUS VARIABLES
+   Common border radius values
+   ========================================================================== */
+
+/* --radius-sm
+   Small border radius - used for:
+   - Buttons
+   - Small elements
+   Value: 4px */
+:root {
+  --radius-sm: 4px;
+}
+
+/* --radius-md
+   Medium border radius - used for:
+   - Cards
+   - Input fields
+   Value: 6px */
+:root {
+  --radius-md: 6px;
+}
+
+/* --radius-lg
+   Large border radius - used for:
+   - Modals
+   - Large cards
+   Value: 8px */
+:root {
+  --radius-lg: 8px;
+}
+
+/* --radius-xl
+   Extra large border radius - used for:
+   - Welcome boxes
+   - Special cards
+   Value: 12px */
+:root {
+  --radius-xl: 12px;
+}
+
+/* --radius-full
+   Full border radius - used for:
+   - Circular buttons
+   - Avatar elements
+   Value: 9999px */
+:root {
+  --radius-full: 9999px;
+}
+
+/* 
+   ==========================================================================
+   TRANSITION VARIABLES
+   Animation and transition timing
+   ========================================================================== */
+
+/* --transition-fast
+   Fast transition - used for:
+   - Hover states
+   - Quick feedback
+   Value: 0.2s ease */
+:root {
+  --transition-fast: 0.2s ease;
+}
+
+/* --transition-normal
+   Normal transition - used for:
+   - Button hover
+   - Color changes
+   Value: 0.3s ease */
+:root {
+  --transition-normal: 0.3s ease;
+}
+
+/* --transition-slow
+   Slow transition - used for:
+   - Page transitions
+   - Large element changes
+   Value: 0.5s ease */
+:root {
+  --transition-slow: 0.5s ease;
+}
+
+/* 
+   ==========================================================================
+   Z-INDEX VARIABLES
+   Stacking order for layered elements
+   ========================================================================== */
+
+/* --z-dropdown
+   Dropdown menu z-index - used for:
+   - Dropdown menus
+   - Select menus
+   Value: 100 */
+:root {
+  --z-dropdown: 100;
+}
+
+/* --z-modal
+   Modal z-index - used for:
+   - Modal dialogs
+   - Modal overlays
+   Value: 1000 */
+:root {
+  --z-modal: 1000;
+}
+
+/* --z-overlay
+   Full screen overlay z-index - used for:
+   - Login overlay
+   - Preview overlay
+   Value: 9999 */
+:root {
+  --z-overlay: 9999;
+}

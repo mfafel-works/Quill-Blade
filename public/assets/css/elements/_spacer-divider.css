@@ -1,0 +1,44 @@
+/* ============================================
+   SPACER & DIVIDER DEDICATED STYLES
+   Hardcoded colors to ensure display.
+   ============================================ */
+
+/* ============================================
+   SPACER
+   ============================================ */
+.spacer {
+  width: 100%;
+}
+
+.spacer-element {
+  width: 100%;
+}
+
+/* ============================================
+   DIVIDER
+   ============================================ */
+.divider {
+  width: 100%;
+  border: none;
+}
+
+.divider.solid {
+  border-top: 1px solid #ddd;
+}
+
+.divider-element {
+  width: 100%;
+  border: none;
+}
+
+.divider.dashed {
+  border-top: 2px dashed #ddd;
+}
+
+.divider.dotted {
+  border-top: 2px dotted #ddd;
+}
+
+/* ============================================
+   END SPACER & DIVIDER
+   ============================================ */

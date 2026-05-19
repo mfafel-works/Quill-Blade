@@ -1,0 +1,279 @@
+/* ============================================
+   SPLIT VISUALS DEDICATED STYLES
+   Hardcoded colors to ensure display.
+   ============================================ */
+
+/* ============================================
+   SPLIT-VISUAL-LEFT (Image Left)
+   ============================================ */
+.split-visual-left {
+  display: block;
+  width: 100%;
+  height: auto;
+  background-color: rgba(248, 237, 228, 0.65);
+  position: relative;
+  margin: 1rem 0;
+  padding: 1.75rem 15%;
+  box-sizing: border-box;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.split-visual-left.hide-banner {
+  background-color: transparent;
+  backdrop-filter: none;
+}
+
+.split-visual-left .row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  position: relative;
+  margin-left: 15%;
+  margin-right: 15%;
+}
+
+.split-visual-left .visual {
+  flex: 1;
+  min-width: 333px;
+  max-width: 660px;
+  width: 40%;
+  aspect-ratio: 1 / 1;
+  margin-left: -25%;
+  margin-top: -80px;
+  margin-bottom: -80px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  position: absolute;
+  z-index: 10;
+}
+
+.split-visual-left .visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.split-visual-left .content {
+  flex: 2;
+  padding: 2rem;
+  min-width: 200px;
+  margin-left: 20%;
+  margin-right: 20%;
+  display: table-cell;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.split-visual-left .label {
+  font-family: "Inter", sans-serif;
+  font-size: 18px;
+  font-weight: normal;
+  color: #2b1b12;
+  letter-spacing: 1px;
+  margin-bottom: 0.25rem;
+}
+
+.split-visual-left .title {
+  font-family: "Bona Nova", serif;
+  font-size: 48px;
+  color: #2b1b12;
+  margin: 0 0 0.5rem 0;
+  font-weight: bold;
+}
+
+.split-visual-left .description {
+  font-family: "Inter", sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: #2b1b12;
+  margin-bottom: 0.75rem;
+}
+
+.split-visual-left p {
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+}
+
+.split-visual-left .btn {
+  background-color: transparent !important;
+  color: #5b0a14 !important;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 1.21rem;
+  transition: all 0.3s;
+  border: 2px solid #5b0a14 !important;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.split-visual-left .btn:hover {
+  border: 2px solid #122560 !important;
+  color: #122560 !important;
+  background-color: transparent !important;
+}
+
+/* ============================================
+   SPLIT-VISUAL-RIGHT (Image Right)
+   ============================================ */
+.split-visual-right {
+  display: block;
+  width: 100%;
+  height: auto;
+  background-color: rgba(248, 237, 228, 0.65);
+  position: relative;
+  margin: 1rem 0;
+  padding: 1.75rem 15%;
+  box-sizing: border-box;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  overflow: visible;
+}
+
+.split-visual-right.hide-banner {
+  background-color: transparent;
+  backdrop-filter: none;
+}
+
+.split-visual-right .row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  position: relative;
+}
+
+.split-visual-right .visual {
+  flex: 1;
+  min-width: 315px;
+  max-width: 450px;
+  width: 36%;
+  aspect-ratio: 1 / 1;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: absolute;
+  right: 0;
+  margin-top: -60px;
+  margin-bottom: -60px;
+  margin-right: 0;
+  z-index: 10;
+}
+
+.split-visual-right .visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.split-visual-right .content {
+  flex: 2;
+  padding: 2rem;
+  min-width: 200px;
+  text-align: left;
+  margin-right: 45%;
+}
+
+@media (min-width: 1265px) {
+  .split-visual-right .content {
+    padding-left: 10rem;
+  }
+}
+
+.split-visual-right .label {
+  font-family: "Inter", sans-serif;
+  font-size: 18px;
+  font-weight: normal;
+  color: #2b1b12;
+  letter-spacing: 1px;
+  margin-bottom: 0.25rem;
+}
+
+.split-visual-right .title {
+  font-family: "Bona Nova", serif;
+  font-size: 48px;
+  color: #2b1b12;
+  margin: 0 0 0.5rem 0;
+  font-weight: bold;
+}
+
+.split-visual-right .description {
+  font-family: "Inter", sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: #2b1b12;
+  margin-bottom: 1rem;
+  line-height: 145%;
+  letter-spacing: -0.5px;
+}
+
+.split-visual-right .btn {
+  background-color: transparent !important;
+  color: #5b0a14 !important;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 1.21rem;
+  transition: all 0.3s;
+  border: 2px solid #5b0a14 !important;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.split-visual-right .btn:hover {
+  border: 2px solid #122560 !important;
+  color: #122560 !important;
+  background-color: transparent !important;
+}
+
+/* ============================================
+   SPLIT VISUALS - MOBILE
+   ============================================ */
+@media (max-width: 927px) {
+  .split-visual-left,
+  .split-visual-right {
+    padding: 1rem 15% !important;
+  }
+
+  .split-visual-left .row {
+    flex-direction: column;
+    align-items: center;
+    margin-left: 0;
+    margin-right: 0;
+    gap: 1rem;
+  }
+
+  .split-visual-right .row {
+    flex-direction: column-reverse;
+    align-items: center;
+    margin-left: 0;
+    margin-right: 0;
+    gap: 1rem;
+  }
+
+  .split-visual-left .visual,
+  .split-visual-right .visual {
+    position: relative;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    width: 100%;
+    max-width: 300px;
+    min-width: unset;
+  }
+
+  .split-visual-left .content,
+  .split-visual-right .content {
+    margin-left: 0;
+    margin-right: 0;
+    text-align: center;
+    width: 100%;
+  }
+}
+
+/* ============================================
+   END SPLIT VISUALS
+   ============================================ */

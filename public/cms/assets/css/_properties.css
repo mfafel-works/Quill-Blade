@@ -1,0 +1,254 @@
+/* ============================================
+   CMS EDITOR PROPERTIES PANEL STYLES
+   
+   This file defines styles for the properties panel
+   in the right side of the CMS editor.
+   
+   The properties panel displays:
+   - Selected element properties
+   - Style controls (colors, spacing, etc)
+   - Preview of navigation/footer
+   
+   Key components:
+   - .properties-panel: Main panel container
+   - .panel-close-btn: Close button for mobile
+   - .nav-preview: Navigation preview display
+   - Various property inputs
+   
+   ============================================ */
+
+/* 
+   ==========================================================================
+   PROPERTIES PANEL CONTAINER
+   Main wrapper for properties content
+   ========================================================================== */
+
+/* .properties-panel - Properties panel container
+   - Padding: 15px for inner spacing
+   - Provides spacing from panel edges */
+.properties-panel {
+  padding: 15px;
+}
+
+/* .properties-panel h3 - Heading in properties panel
+   - Remove default margin
+   - Bottom margin: 15px for spacing */
+.properties-panel h3 {
+  margin: 0 0 15px 0;
+  font-size: 1rem;
+}
+
+/* 
+   ==========================================================================
+   PANEL CLOSE BUTTON
+   Button to close panel on mobile/tablet
+   ========================================================================== */
+
+/* .panel-close-btn - Close button (mobile)
+   - Small padding for compact size
+   - Large font for icon visibility
+   - Light grey background
+   - No border
+   - Border radius: 3px
+   - Pointer cursor */
+.panel-close-btn {
+  padding: 4px 8px;
+  font-size: 1.2rem;
+  background: #eee;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+/* 
+   ==========================================================================
+   NAVIGATION PREVIEW
+   Shows preview of navigation links
+   ========================================================================== */
+
+/* .nav-preview - Navigation preview container
+   - Flexbox for horizontal layout
+   - Start alignment (left)
+   - Centered items vertically
+   - Padding: 10px
+   - White background
+   - Light grey border
+   - Border radius: 4px
+   - Horizontal overflow scrolling */
+.nav-preview {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  overflow-x: auto;
+}
+
+/* .nav-preview a - Links in navigation preview
+   - Padding for clickable area
+   - Dark grey text
+   - No text decoration
+   - Prevent text wrapping */
+.nav-preview a {
+  padding: 8px 12px;
+  color: #333;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* .nav-preview a:hover - Link hover state
+   - Deep red color on hover
+   - Provides visual feedback */
+.nav-preview a:hover {
+  color: #5b0a14;
+}
+
+/* 
+   ==========================================================================
+   SOCIAL LINK ITEMS
+   Social media link inputs/display
+   ========================================================================== */
+
+/* .social-item - Container for social link
+   - Flexbox for horizontal alignment
+   - Centered items vertically
+   - Gap: 10px between label and input
+   - Padding: 10px
+   - Light grey background
+   - Border radius: 4px
+   - Bottom margin for spacing */
+.social-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: #f9f9f9;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+/* .social-item .social-label - Label for social input
+   - Fixed width: 80px for alignment
+   - Font size: 0.85rem
+   - Semi-bold font weight
+   - Grey text color */
+.social-item .social-label {
+  width: 80px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #666;
+}
+
+/* .social-item .social-url - URL input field
+   - flex: 1 fills remaining space */
+.social-item .social-url {
+  flex: 1;
+}
+
+/* 
+   ==========================================================================
+   IMAGE THUMBNAILS
+   Thumbnail display for image management
+   ========================================================================== */
+
+/* .images-grid - Grid container for images
+   - CSS Grid for responsive layout
+   - Auto-fill columns minimum 100px wide
+   - Gap: 10px between grid items */
+.images-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 10px;
+}
+
+/* .image-thumb - Individual image thumbnail
+   - Position relative for absolute delete button
+   - Transparent border by default
+   - Border radius: 4px
+   - Hidden overflow for image
+   - Pointer cursor for selection */
+.image-thumb {
+  position: relative;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* .image-thumb:hover - Thumbnail hover state
+   - Blue border on hover
+   - Indicates selected state */
+.image-thumb:hover {
+  border-color: #122560;
+}
+
+/* .image-thumb.selected - Selected thumbnail
+   - Blue border to indicate selection
+   - Same as hover state */
+.image-thumb.selected {
+  border-color: #122560;
+}
+
+/* .image-thumb img - Image in thumbnail
+   - Full width of container
+   - Fixed height: 80px
+   - object-fit: cover for aspect ratio */
+.image-thumb img {
+  width: 100%;
+  height: 80px;
+  object-fit: cover;
+}
+
+/* .image-thumb .delete-img - Delete button on thumbnail
+   - Positioned absolute to top-right
+   - Small offset from edges
+   - Deep red background for danger indication
+   - White text
+   - No border
+   - Circular shape
+   - Fixed size: 20px
+   - Pointer cursor
+   - Small font size */
+.image-thumb .delete-img {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: #5b0a14;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  font-size: 0.7rem;
+}
+
+/* 
+   ==========================================================================
+   UPLOAD AREA
+   Drag & drop area for image uploads
+   ========================================================================== */
+
+/* .upload-area - Upload drop zone
+   - Large padding for prominent area
+   - Dashed border (not solid)
+   - Light grey border
+   - Border radius: 8px
+   - Centered text
+   - Pointer cursor for clickability */
+.upload-area {
+  padding: 30px;
+  border: 2px dashed #ddd;
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* .upload-area:hover - Upload area hover
+   - Blue border color on hover
+   - Provides feedback that area is interactive */
+.upload-area:hover {
+  border-color: #122560;
+}

@@ -1,0 +1,29 @@
+=========================================
+ CMS ASSETS/JS DIRECTORY
+=========================================
+
+This directory contains JavaScript files for the CMS editor functionality.
+
+FILES:
+-------
+
+canvas-detector.js
+- Detects actual canvas container width (not viewport)
+- Maps canvas width to site breakpoints
+- Applies responsive mode classes for accurate preview:
+  * canvas-desktop (width >= 1001px)
+  * canvas-desktop-like (width 928-1000px)
+  * canvas-tablet (width 769-927px)
+  * canvas-mobile (width <= 768px)
+- Initializes on DOM ready
+- Updates on resize and panel toggle clicks
+
+USAGE:
+------
+Include after cms.js in cms-editor.html:
+<script src="assets/js/canvas-detector.js"></script>
+
+The mode classes are applied to .element-preview-container
+and can be used in CSS for responsive preview behavior.
+
+=========================================

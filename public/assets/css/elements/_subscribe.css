@@ -1,0 +1,219 @@
+/* ============================================
+   SUBSCRIBE BANNER DEDICATED STYLES
+   Hardcoded colors to ensure display.
+   ============================================ */
+
+/* ============================================
+   SUBSCRIBE BANNER - DESKTOP
+   ============================================ */
+.subscribe-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  background-color: rgba(248, 237, 228, 0.65);
+  position: relative;
+  overflow: visible;
+  margin: 3rem 0;
+  padding: 0 20%;
+  box-sizing: border-box;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.subscribe-banner.hide-banner {
+  background-color: transparent;
+  backdrop-filter: none;
+}
+
+.subscribe-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  position: relative;
+  gap: 40px;
+  padding: 3rem 2rem;
+  box-sizing: border-box;
+}
+
+.subscribe-content {
+  flex: 2;
+  padding: 0 20px 0 0;
+  text-align: left;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.subscribe-form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0;
+  min-width: 200px;
+  max-width: 33%;
+  align-items: center;
+}
+
+.subscribe-form form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.subscribe-form .subscribe-btn {
+  margin: 0 auto;
+  display: block;
+}
+
+.subscribe-form-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.subscribe-email {
+  padding: 0.8rem 1rem;
+  font-size: 1.2rem;
+  font-family: "Inter", sans-serif;
+  border: 1px solid #2b1b12;
+  border-radius: 4px;
+  background: transparent;
+  color: #2b1b12;
+  width: 333px;
+}
+
+.subscribe-name {
+  padding: 0.8rem 1rem;
+  font-size: 1.2rem;
+  font-family: "Inter", sans-serif;
+  border: 1px solid #2b1b12;
+  border-radius: 4px;
+  background: transparent;
+  color: #2b1b12;
+  width: 333px;
+}
+
+.subscribe-email::placeholder {
+  color: rgba(43, 27, 18, 0.5);
+  font-family: "Inter", sans-serif;
+  font-size: 1.2rem;
+}
+
+.subscribe-name::placeholder {
+  color: rgba(43, 27, 18, 0.5);
+  font-family: "Inter", sans-serif;
+  font-size: 1.2rem;
+}
+
+.subscribe-label {
+  font-size: 24px;
+  font-weight: bold;
+  color: #2b1b12;
+  letter-spacing: 1px;
+  margin-bottom: 0.25rem;
+  font-family: "Inter", sans-serif;
+}
+
+.subscribe-title {
+  font-family: "Bona Nova", serif;
+  font-size: 48px;
+  color: #2b1b12;
+  margin: 0 0 0.5rem 0;
+  font-weight: bold;
+}
+
+.subscribe-summary {
+  font-family: "Inter", sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: #2b1b12;
+  margin-bottom: 0.75rem;
+  line-height: 145%;
+  letter-spacing: -0.5px;
+}
+
+.subscribe-btn {
+  background-color: transparent !important;
+  color: #5b0a14 !important;
+  padding: 0.8rem 2rem;
+  border-radius: 8px;
+  font-size: 1.21rem;
+  transition: all 0.3s;
+  border: 2px solid #5b0a14 !important;
+  cursor: pointer;
+}
+
+.subscribe-btn:hover {
+  border: 2px solid #122560 !important;
+  color: #122560 !important;
+  background-color: transparent !important;
+}
+
+/* ============================================
+   SUBSCRIBE BANNER - MOBILE
+   ============================================ */
+@media (max-width: 927px) {
+  .subscribe-label {
+    font-size: 21.6px !important;
+  }
+
+  .subscribe-title {
+    font-size: 43.2px !important;
+  }
+
+  .subscribe-summary {
+    font-size: 21.6px !important;
+  }
+
+  .subscribe-banner {
+    padding: 0 20% !important;
+  }
+}
+
+/* ============================================
+   END SUBSCRIBE BANNER
+   ============================================ */
+
+/* ============================================
+   MAILERLITE EMBED
+   ============================================ */
+.mailerlite-embed {
+  width: 100%;
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+.mailerlite-embed form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mailerlite-embed input[type="email"],
+.mailerlite-embed input[type="text"] {
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+  border: 1px solid #2b1b12;
+  border-radius: 4px;
+  background: transparent;
+  color: #2b1b12;
+}
+
+.mailerlite-embed button,
+.mailerlite-embed input[type="submit"] {
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  background-color: #5b0a14;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.mailerlite-embed button:hover,
+.mailerlite-embed input[type="submit"]:hover {
+  background-color: #122560;
+}

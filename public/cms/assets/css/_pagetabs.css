@@ -1,0 +1,162 @@
+/* ============================================
+   CMS EDITOR PAGE TABS STYLES
+   
+   This file defines styles for the page tabs within the Pages panel.
+   Page tabs allow users to switch between editing different pages.
+   
+   Tab hierarchy:
+   - Parent pages display as main tabs
+   - Child pages (sub-pages) display nested under parent
+   
+   Features:
+   - Horizontal scrolling for many pages
+   - Delete button on each tab
+   - Active state indication
+   - Nested page indentation
+   
+   ============================================ */
+
+/* 
+   ==========================================================================
+   PAGE TABS CONTAINER
+   Container for all page tabs
+   ========================================================================== */
+
+/* .page-tabs - Container for page tabs
+   - Flexbox for horizontal layout
+   - Small gap: 2px between tabs
+   - Padding: 8px vertical, 12px horizontal
+   - White background
+   - Bottom border to separate from content
+   - Horizontal overflow scrolling (for many pages)
+   - Vertical overflow hidden (prevent wrapping issues)
+   - No wrap to keep tabs in single row
+   - Custom scrollbar styling */
+.page-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 8px 12px;
+  background: #ffffff;
+  border-bottom: 1px solid rgba(18, 37, 96, 0.15);
+  overflow-x: auto;
+  overflow-y: hidden;
+  flex-wrap: nowrap;
+  scrollbar-width: thin;
+  scrollbar-color: #ccc transparent;
+}
+
+/* .page-tabs::-webkit-scrollbar - Webkit scrollbar 
+   Target Chrome, Safari, Edge browsers
+   - Height: 6px for thin scrollbar */
+.page-tabs::-webkit-scrollbar {
+  height: 6px;
+}
+
+/* .page-tabs::-webkit-scrollbar-thumb - Scrollbar handle
+   - Grey background
+   - Border radius: 3px for rounded handle */
+.page-tabs::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 3px;
+}
+
+/* .page-tabs::-webkit-scrollbar-track - Scrollbar track
+   - Transparent background to blend with panel */
+.page-tabs::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 
+   ==========================================================================
+   PAGE TAB BUTTONS
+   Individual page tab buttons
+   ========================================================================== */
+
+/* .page-tab - Individual page tab
+   - Small padding for compact display
+   - Light grey background
+   - No border
+   - Top border radius only (4px)
+   - Pointer cursor for clickability
+   - Font size: 0.8rem (small)
+   - Grey text color
+   - Prevent text wrapping
+   - Smooth transition for hover effects
+   - Flexbox for content alignment
+   - Gap between icon and text */
+.page-tab {
+  padding: 6px 12px;
+  background: #eee;
+  border: none;
+  border-radius: 4px 4px 0 0;
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: #666;
+  white-space: nowrap;
+  transition: 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* .page-tab:hover - Tab hover state
+   - Darker grey background on hover
+   - Provides visual feedback */
+.page-tab:hover { 
+  background: #ddd; 
+}
+
+/* .page-tab.active - Active/selected page tab
+   - Royal blue background
+   - White text color
+   - Indicates which page is being edited */
+.page-tab.active { 
+  background: #122560; 
+  color: white; 
+}
+
+/* 
+   ==========================================================================
+   DELETE BUTTON
+   Delete button on each page tab
+   ========================================================================== */
+
+/* .page-tab .delete-page - Delete button (X icon)
+   - Smaller font size: 0.7rem
+   - Semi-transparent (70% opacity)
+   - Clickable without much attention */
+.page-tab .delete-page {
+  font-size: 0.7rem;
+  opacity: 0.7;
+}
+
+/* .page-tab .delete-page:hover - Delete button hover
+   - Full opacity on hover
+   - Makes button more visible when hovering */
+.page-tab .delete-page:hover { 
+  opacity: 1; 
+}
+
+/* 
+   ==========================================================================
+   CHILD PAGE TABS
+   Nested/sub-pages under parent pages
+   ========================================================================== */
+
+/* .page-tab-child - Child page tab (sub-page)
+   - Left margin: 15px for indentation
+   - Lighter grey background
+   - Even smaller font: 0.75rem
+   - Distinguishes from parent tabs */
+.page-tab-child {
+  margin-left: 15px;
+  background: #f0f0f0;
+  font-size: 0.75rem;
+}
+
+/* .page-tab-child.active - Active child page
+   - Darker blue to distinguish from parent active
+   - Different from parent active color (#122560) */
+.page-tab-child.active {
+  background: #1a3380;
+}

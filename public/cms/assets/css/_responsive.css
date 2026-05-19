@@ -1,0 +1,299 @@
+/* ============================================
+   CMS EDITOR RESPONSIVE STYLES
+   
+   This file defines responsive breakpoints for the CMS editor.
+   The editor adapts its layout for:
+   - Desktop: Full three-panel layout
+   - Tablet (768px): Sliding panels from sides
+   - Mobile (480px): Stacked single-column layout
+   
+   Breakpoints:
+   - 768px: Tablet/mobile toggle between panels
+   - 480px: Full mobile optimization
+   
+   ============================================ */
+
+/* 
+   ==========================================================================
+   TABLET RESPONSIVE (768px and below)
+   Switch from three-panel to sliding panel layout
+   ========================================================================== */
+
+/* Tablet media query
+   Applies styles when viewport is 768px or less */
+@media (max-width: 768px) {
+  
+  /* .editor-container - Main editor container on tablet
+     - Position relative for fixed panel positioning */
+  .editor-container {
+    position: relative;
+  }
+
+  /* .left-panel, .right-panel - Side panels on tablet
+     - Hidden by default (display: none)
+     - Position fixed to slide in from edges
+     - Covers full height
+     - Width: 85% of viewport
+     - Max width: 320px for reasonable size
+     - High z-index above content
+     - Box shadow for depth/slide effect */
+  .left-panel,
+  .right-panel {
+    display: none;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 85%;
+    max-width: 320px;
+    z-index: 1000;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.3);
+  }
+
+  /* .left-panel on tablet
+     - Anchored to left edge */
+  .left-panel {
+    left: 0;
+  }
+
+  /* .right-panel on tablet
+     - Anchored to right edge
+     - Left auto positions to right
+     - Vertical scrolling */
+  .right-panel {
+    right: 0;
+    left: auto;
+    overflow-y: auto;
+  }
+
+  /* .section-card - Card containers on tablet
+     - No minimum width constraint
+     - Full width for readability */
+  .section-card {
+    min-width: unset;
+    width: 100%;
+  }
+
+  /* .panel-close-btn - Close button on tablet
+     - Shown as inline-block
+     - Allows closing sliding panel */
+  .panel-close-btn {
+    display: inline-block;
+  }
+
+  /* .panel-close-indicator - Toggle indicator
+     - Hidden by default
+     - Small left margin for spacing */
+  .panel-close-indicator {
+    display: none;
+    margin-left: 5px;
+  }
+
+  /* body.left-panel-open .tablet-toggle - Panel open state
+     - Shows close indicator when panel is open
+     - Hides hamburger icon when panel is open */
+  body.left-panel-open .tablet-toggle .panel-close-indicator {
+    display: inline;
+  }
+
+  body.left-panel-open .tablet-toggle .fa-bars {
+    display: none;
+  }
+}
+
+/* 
+   ==========================================================================
+   CLEAN BASE EDITOR LAYOUT
+   Default three-panel desktop layout
+   ========================================================================== */
+
+/* .editor-container - Main container
+   - Flexbox for horizontal panels
+   - No wrapping (single row)
+   - Full width and height
+   - Height: viewport minus toolbar
+   - Hidden overflow */
+.editor-container {
+  display: flex;
+  flex-wrap: nowrap;
+  width: 100%;
+  height: calc(100vh - 120px);
+  overflow: hidden;
+}
+
+/* .left-panel - Element library panel
+   - Width: 22% of container
+   - Min/max width constraints
+   - White background
+   - Right border separator
+   - Vertical scrolling */
+.left-panel {
+  width: 22%;
+  min-width: 180px;
+  max-width: 250px;
+  background: #ffffff;
+  border-right: 1px solid rgba(18, 37, 96, 0.15);
+  overflow-y: auto;
+}
+
+/* .center-panel - Canvas panel
+   - flex: 1 fills remaining space
+   - Min width: 300px
+   - Light grey background
+   - Vertical scrolling */
+.center-panel {
+  flex: 1;
+  min-width: 300px;
+  background: #fafafa;
+  overflow-y: auto;
+}
+
+/* .right-panel - Properties panel
+   - Width: 35% of container
+   - Min/max width constraints
+   - White background
+   - Left border separator
+   - Vertical scrolling */
+.right-panel {
+  width: 35%;
+  min-width: 280px;
+  max-width: 450px;
+  background: #ffffff;
+  border-left: 1px solid rgba(18, 37, 96, 0.15);
+  overflow-y: auto;
+}
+
+/* 
+   ==========================================================================
+   MOBILE RESPONSIVE (480px and below)
+   Single column stacked layout
+   ========================================================================== */
+
+/* Mobile media query
+   Applies styles when viewport is 480px or less */
+@media (max-width: 480px) {
+  
+  /* .welcome-content - Welcome page on mobile
+     - Reduced padding for small screens */
+  .welcome-content { 
+    padding: 20px; 
+  }
+  
+  /* .welcome-content h1 - Main heading on mobile
+     - Smaller font size for mobile */
+  .welcome-content h1 { 
+    font-size: 1.3rem; 
+  }
+  
+  /* .welcome-content h2 - Subheading on mobile
+     - Smaller font size */
+  .welcome-content h2 { 
+    font-size: 0.85rem; 
+  }
+  
+  /* .welcome-box - Info boxes on mobile
+     - Reduced padding
+     - Full width */
+  .welcome-box { 
+    padding: 14px; 
+    width: 100%; 
+  }
+  
+  /* .welcome-box h3 - Box headings on mobile
+     - Smaller font size */
+  .welcome-box h3 { 
+    font-size: 0.8rem; 
+  }
+  
+  /* .welcome-box li - List items on mobile
+     - Smaller font size */
+  .welcome-box li { 
+    font-size: 0.8rem; 
+  }
+  
+  /* .instructions-box - Instructions on mobile
+     - Reduced padding
+     - Smaller font */
+  .instructions-box { 
+    padding: 10px; 
+    font-size: 0.75rem; 
+  }
+  
+  /* .btn - Buttons on mobile
+     - Smaller padding
+     - Smaller font */
+  .cms-btn, .btn { 
+    padding: 5px 8px; 
+    font-size: 0.7rem; 
+  }
+  
+  /* .section-card - Cards on mobile
+     - Smaller padding
+     - Full width */
+  .section-card { 
+    padding: 12px; 
+    width: 100%; 
+  }
+  
+  /* .json-textarea - JSON editor on mobile
+     - Smaller minimum height
+     - Smaller font
+     - Full width */
+  .json-textarea { 
+    min-height: 250px; 
+    font-size: 0.75rem; 
+    width: 100%; 
+  }
+  
+  /* .images-grid - Image grid on mobile
+     - Smaller columns (80px minimum) */
+  .images-grid { 
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); 
+  }
+  
+  /* .image-thumb img - Thumbnails on mobile
+     - Smaller height */
+  .image-thumb img { 
+    height: 60px; 
+  }
+  
+  /* .social-item .social-label - Social labels on mobile
+     - Smaller width
+     - Smaller font */
+  .social-item .social-label { 
+    width: 50px; 
+    font-size: 0.7rem; 
+  }
+  
+  /* .social-item .social-url - Social inputs on mobile
+     - Smaller max width */
+  .social-item .social-url { 
+    max-width: 80px; 
+  }
+  
+  /* .json-editors-row - JSON editors on mobile
+     - Column direction stacks editors */
+  .json-editors-row { 
+    flex-direction: column; 
+  }
+  
+  /* .json-editor-card - JSON editor on mobile
+     - Full width when stacked */
+  .json-editor-card { 
+    width: 100%; 
+  }
+  
+  /* .editor-container - Editor on mobile
+     - Column direction
+     - Auto height */
+  .editor-container { 
+    flex-direction: column; 
+    height: auto; 
+  }
+  
+  /* .left-panel, .center-panel, .right-panel - All panels on mobile
+     - Full width */
+  .left-panel, .center-panel, .right-panel { 
+    width: 100%; 
+    max-width: 100%; 
+  }
+}

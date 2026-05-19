@@ -1,0 +1,67 @@
+/* ============================================
+   CMS EDITOR SECTION CARD STYLES
+   
+   This file defines styles for section cards used in the
+   nav, footer, settings, and other tab panels.
+   
+   Section cards are the main content blocks that contain:
+   - Form inputs
+   - Settings controls
+   - Preview displays
+   
+   Each card has a semi-transparent background with
+   backdrop blur effect for a modern glass appearance.
+   
+   Used in these panels:
+   - Nav: navigation links editing
+   - Footer: footer content editing
+   - Settings: site settings editing
+   - Images: image management
+   - JSON: config editing
+   
+   ============================================ */
+
+/* 
+   ==========================================================================
+   SECTION CARD CONTAINER
+   Main content block in tab panels
+   ========================================================================== */
+
+/* .section-card - Card container for section content
+   - Semi-transparent white background (25% opacity)
+   - Backdrop blur creates frosted glass effect
+   - Parchment-colored border (subtle)
+   - Border radius: 8px for rounded corners
+   - Padding: 20px for inner spacing
+   - Bottom margin: 20px for spacing between cards
+   - Auto margins for horizontal centering
+   - Min width: 750px prevents cramped layout
+   - Max width: 100% for flexibility
+   - Block display for proper box model
+   - box-sizing: border-box includes padding in width */
+.section-card {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(2px);
+  border: 2px solid rgba(225, 207, 191, 0.6);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  margin-left: auto;
+  margin-right: auto;
+  min-width: 750px;
+  max-width: 100%;
+  display: block;
+  box-sizing: border-box;
+}
+
+/* .section-card h3 - Heading within section card
+   - Font size: 1rem for visibility
+   - Semi-bold font weight
+   - Dark grey text color
+   - Bottom margin for spacing */
+.section-card h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 12px;
+}

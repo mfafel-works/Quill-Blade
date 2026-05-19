@@ -1,0 +1,54 @@
+/* ============================================
+   CONTENT SECTION DEDICATED STYLES
+   Hardcoded colors to ensure display.
+   ============================================ */
+
+/* ============================================
+   CONTENT SECTION
+   ============================================ */
+.content-section {
+  max-width: 65%;
+  margin: 0 auto;
+  padding: 1.75rem 1rem;
+  box-sizing: border-box;
+}
+
+.content-section > * {
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.content-section .card {
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 1rem;
+}
+
+.content-section .card * {
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.content-section p {
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+/* ============================================
+   TEXT ALIGNMENT OVERRIDES
+   ============================================ */
+.centered-text-align-center * { text-align: center !important; }
+.centered-text-align-justify *{ text-align: justify !important;}
+.centered-text-align-left * { text-align: left !important; }
+.centered-text-align-right * { text-align: right !important; }
+
+/* ============================================
+   END CONTENT SECTION
+   ============================================ */

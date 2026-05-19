@@ -1,0 +1,443 @@
+{
+  "site": {
+    "title": "Auriella Harriet",
+    "logoText": "Auriella Harriet",
+    "logoImage": "assets/images/fav-1-favicon.png",
+    "brandName": "By Quill & Blade",
+    "defaultBg": "assets/images/bg1.gif",
+    "favicon": "assets/images/fav-1-favicon.png"
+  },
+  "nav": {
+    "items": [
+      {
+        "label": "Home",
+        "href": "index",
+        "class": "nav-home"
+      },
+      {
+        "label": "About",
+        "href": "about",
+        "class": "nav-about"
+      },
+      {
+        "label": "Research",
+        "href": "research",
+        "class": "nav-research"
+      },
+      {
+        "label": "Podcast",
+        "href": "podcast",
+        "class": "nav-podcast"
+      },
+      {
+        "label": "Books",
+        "href": "books",
+        "class": "nav-books"
+      },
+      {
+        "label": "Contact",
+        "href": "contact",
+        "class": "nav-contact"
+      },
+      {
+        "label": "Sign Up",
+        "href": "signup",
+        "class": "button nav-signup"
+      }
+    ]
+  },
+  "footer": {
+    "name": "Ariella Harriet",
+    "copyright": {
+      "text": "© 2026",
+      "linkText": "By Quill & Blade",
+      "linkUrl": "mfafel-works.github.io/html-portfolio"
+    },
+    "social": {
+      "spotify": {
+        "enabled": true,
+        "url": "https://spotify.com"
+      },
+      "linkedin": {
+        "enabled": true,
+        "url": "https://linkedin.com"
+      },
+      "instagram": {
+        "enabled": true,
+        "url": "https://instagram.com"
+      },
+      "discord": {
+        "enabled": true,
+        "url": "https://discord.com"
+      },
+      "youtube": {
+        "enabled": true,
+        "url": "https://youtube.com"
+      }
+    }
+  },
+  "pages": {
+    "books": {
+      "settings": {
+        "background": "assets/images/bg4.png"
+      },
+      "elements": [
+        {
+          "id": "1",
+          "type": "centered-banner",
+          "props": {
+            "heading": "Books",
+            "subheading": "",
+            "ctaText": "",
+            "ctaLink": ""
+          }
+        },
+        {
+          "id": "2",
+          "type": "card-grid",
+          "props": {
+            "cards": [
+              {
+                "title": "The First Crusade",
+                "description": "In the year 1095, Pope Urban II calls for a holy war to reclaim the Holy Land. Follow knights from across Europe as they march toward Jerusalem, facing brutal sieges, political intrigue, and the ultimate test of faith."
+              },
+              {
+                "title": "Kingdom Divided",
+                "description": "After the death of a powerful king, his three sons fight for the throne of England. A tale of betrayal, loyalty, and the bloody civil war that shaped a nation."
+              },
+              {
+                "title": "Wars of the Roses",
+                "description": "Two royal houses clash in a decades-long civil war. White roses and red roses bleed the countryside as families torn apart fight for the crown."
+              },
+              {
+                "title": "The Norman Conquest",
+                "description": "William the Bastard invades England with his Norman knights. Witness the battle that changed the English language, culture, and destiny forever."
+              }
+            ],
+            "textAlign": "left"
+          }
+        }
+      ]
+    },
+    "index": {
+      "settings": {
+        "background": "assets/images/bg1.gif"
+      },
+      "elements": [
+        {
+          "id": "1777087645260",
+          "type": "spacer",
+          "props": {
+            "height": 50
+          }
+        },
+        {
+          "id": "1",
+          "type": "centered-banner",
+          "props": {
+            "heading": "Welcome!",
+            "subheading": "Roving rangers, chivalrous men, and shield maidens, if you are drawn to sword fights, archery, and stories of courage and growth in even the darkest times, you are in the right place. Pull up a chair, call for some ale, and discover your next adventure.",
+            "ctaText": "Listen Now on YouTube",
+            "ctaLink": "#podcast",
+            "subheadingColor": "#2B1B12",
+            "headingColor": "#2B1B12",
+            "buttonColor": "#5b0a14",
+            "buttonTextColor": "#ffffff",
+            "buttonHoverColor": "#122560",
+            "buttonHoverTextColor": "#ffffff"
+          }
+        },
+        {
+          "id": "2",
+          "type": "split-visual-left",
+          "props": {
+            "image": "assets/images/obj-1-book.png",
+            "label": "Coming Soon",
+            "title": "A bold title that delivers",
+            "description": "A medieval tale of bravery and betrayal set during the height of feudal warfare. Follow our hero as they navigate treacherous political alliances and uncover a conspiracy that could change the course of history. Click the link below to get updates on the release date!",
+            "buttonText": "Get Notified",
+            "buttonLink": "#signup"
+          }
+        },
+        {
+          "id": "3",
+          "type": "progress-tracker",
+          "props": {
+            "heading": "Book Progress",
+            "percentage": 77,
+            "summary": "I'm currently in the process of editing my next medieval series. Cannot wait to share the results!"
+          }
+        },
+        {
+          "id": "4",
+          "type": "split-visual-right",
+          "props": {
+            "image": "assets/images/pho-1-headshot-blank.png",
+            "label": "Auriella Harriet",
+            "title": "Looking for Me?",
+            "description": "Auriella Harriet developed an early love for storytelling and the way stories linger long after they are told. She believes good stories have the power to shape people-to challenge, to steady, and to leave them better than they were before.",
+            "buttonText": "Full Bio Here",
+            "buttonLink": "#about"
+          }
+        },
+        {
+          "id": "5",
+          "type": "timeline",
+          "props": {
+            "heading": "Historical Timeline",
+            "summary": "Explore key moments from medieval history that inspired my writing.",
+            "events": [
+              {
+                "year": "1066",
+                "label": "The Norman Conquest",
+                "link": "research"
+              },
+              {
+                "year": "1189",
+                "label": "Third Crusade & Richard I",
+                "link": "#research"
+              },
+              {
+                "year": "1347",
+                "label": "The Black Death",
+                "link": "#research"
+              },
+              {
+                "year": "1415",
+                "label": "Battle of Agincourt",
+                "link": "#research"
+              },
+              {
+                "year": "1485",
+                "label": "Bosworth Field",
+                "link": "#research"
+              }
+            ]
+          }
+        },
+        {
+          "id": "6",
+          "type": "subscribe-banner",
+          "props": {
+            "nameLabel": "",
+            "title": "Want to hear more stories?",
+            "summary": "Get exclusive access to character backstories, historical research, and sneak peeks at upcoming chapters.",
+            "buttonText": "Subscribe"
+          }
+        }
+      ]
+    },
+    "about": {
+      "settings": {
+        "background": "assets/images/bg2.png"
+      },
+      "elements": [
+        {
+          "id": "1",
+          "type": "centered-banner",
+          "props": {
+            "heading": "About Me",
+            "subheading": "",
+            "ctaText": "",
+            "ctaLink": ""
+          }
+        },
+        {
+          "id": "2",
+          "type": "centered-text",
+          "props": {
+            "content": "Welcome—I'm glad you're here. If you're drawn to stories of courage, loyalty, and growth in the face of adversity, you're in the right place. Here, you'll find characters who face danger, forge friendships, and strive to become better than those who came before them.\n\nAn author of historical fiction, I write stories that explore the rich tapestry of the medieval world—its politics, its conflicts, its remarkable people. I believe good stories can shape people: to challenge, to steady, and to leave them better than before.\n\nI share stories, reflections, and research drawn from history—creating a space for readers who value thoughtful storytelling that stays with them long after the final page.",
+            "signature": "- Auriella Harriet, 2026",
+            "textAlign": "left"
+          }
+        },
+        {
+          "id": "3",
+          "type": "centered-photo",
+          "props": {
+            "image": "assets/images/pho-1-headshot-blank.png",
+            "altText": "Auriella Harriet"
+          }
+        }
+      ]
+    },
+    "research": {
+      "settings": {
+        "background": "assets/images/bg3.png"
+      },
+      "elements": [
+        {
+          "id": "1",
+          "type": "centered-banner",
+          "props": {
+            "heading": "Research",
+            "subheading": "",
+            "ctaText": "",
+            "ctaLink": ""
+          }
+        },
+        {
+          "id": "2",
+          "type": "card-grid",
+          "props": {
+            "cards": [
+              {
+                "title": "The Fall of Jerusalem",
+                "description": "The culmination of the First Crusade in 1099. Explore the siege, the capture of the holy city, and the establishment of the Crusader states in the Levant.",
+                "mediaUrl": ""
+              },
+              {
+                "title": "The Anarchy",
+                "description": "The civil war between Empress Matilda and King Stephen (1135-1154). Research the power struggle that followed Henry I's death and the chaos that gripped England."
+              },
+              {
+                "title": "The War of the Three Kingdoms",
+                "description": "The interconnected conflicts in the British Isles from 1639-1651. Explore the Scottish Civil War, the English Civil War, and the Cromwellian conquest of Ireland."
+              },
+              {
+                "title": "The Punic Wars",
+                "description": "Rome's struggle against Carthage (264-146 BC). Research Hannibal's legendary crossing of the Alps and the destruction of Carthage that paved Rome's path to empire."
+              }
+            ],
+            "textAlign": "left"
+          }
+        }
+      ]
+    },
+    "podcast": {
+      "settings": {
+        "background": "assets/images/bg9.png"
+      },
+      "elements": [
+        {
+          "id": "1",
+          "type": "centered-banner",
+          "props": {
+            "heading": "Podcast",
+            "subheading": "",
+            "ctaText": "",
+            "ctaLink": ""
+          }
+        },
+        {
+          "id": "2",
+          "type": "card-grid",
+          "props": {
+            "cards": [
+              {
+                "title": "Episode 1: In the Year of the Beginning",
+                "description": "Exploring the rhythms of medieval life and the stories that shaped an era.",
+                "mediaUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1"
+              },
+              {
+                "title": "Episode 2: Swords & Scrolls",
+                "description": "The art of war and the power of the written word in the Middle Ages."
+              },
+              {
+                "title": "Episode 3: The Bard's Tale",
+                "description": "Songs, stories, and the traveling performers who kept history alive."
+              },
+              {
+                "title": "Episode 4: Echoes of the Past",
+                "description": "Connecting the lessons of history to the stories we tell today."
+              }
+            ],
+            "textAlign": "left"
+          }
+        }
+      ]
+    },
+    "contact": {
+      "settings": {
+        "background": "assets/images/bg8.png"
+      },
+      "elements": [
+        {
+          "id": "1777103018674",
+          "type": "centered-banner",
+          "props": {
+            "heading": "Contact",
+            "subheading": "",
+            "ctaText": "",
+            "ctaLink": "",
+            "headingColor": "#122560",
+            "subheadingColor": "#2B1B12"
+          }
+        },
+        {
+          "id": "1777105618315",
+          "type": "centered-text",
+          "props": {
+            "content": "Want to chat about medieval history or your favorite historical fiction? Shoot me a message! I'd love to hear what inspires you and what you love to read. I'll do my best to get back to you as soon as possible. Thanks!",
+            "textColor": "#2B1B12",
+            "signature": "",
+            "signatureColor": "",
+            "textAlign": "center"
+          }
+        },
+        {
+          "id": "1",
+          "type": "contact-form",
+          "props": {
+            "buttonText": "Send Message",
+            "buttonColor": "#5b0a14",
+            "buttonTextColor": "#ffffff",
+            "buttonHoverColor": "#122560",
+            "buttonHoverTextColor": "#ffffff"
+          }
+        }
+      ]
+    },
+    "signup": {
+      "settings": {
+        "background": "assets/images/bg6.png"
+      },
+      "elements": [
+        {
+          "id": "1777110063828",
+          "type": "spacer",
+          "props": {
+            "height": 100
+          }
+        },
+        {
+          "id": "1",
+          "type": "centered-banner",
+          "props": {
+            "heading": "Join the\nChronicle",
+            "headingColor": "#122560",
+            "subheading": "Stories, history, and a bit of humor—delivered\nevery two weeks!",
+            "subheadingColor": "#5b0a14",
+            "ctaText": "",
+            "ctaLink": ""
+          }
+        },
+        {
+          "id": "1777104830704",
+          "type": "centered-text",
+          "props": {
+            "content": "Fascinated by medieval history and the stories behind the legends? My newsletter might just be the perfect place for you. Here, I share brief insights on historical fiction, funny moments from the real world, and snippets of works in progress. Subscribe to stay connected and follow along!",
+            "textColor": "#2B1B12",
+            "signature": "",
+            "signatureColor": "",
+            "textAlign": "center"
+          }
+        },
+        {
+          "id": "2",
+          "type": "newsletter-form",
+          "props": {
+            "heading": "",
+            "description": "",
+            "buttonText": "Subscribe",
+            "buttonColor": "#5b0a14",
+            "buttonTextColor": "#ffffff",
+            "buttonHoverColor": "#122560",
+            "buttonHoverTextColor": "#ffffff"
+          }
+        }
+      ]
+    }
+  },
+  "pageSettings": {}
+}

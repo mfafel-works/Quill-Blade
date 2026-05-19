@@ -1,0 +1,16 @@
+# Backup directories
+BACKUPS/
+Backup/
+
+# IDE/editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local config overrides (not committed)
+config.local.json

@@ -1,0 +1,345 @@
+/* ============================================
+   CMS EDITOR IMAGES & JSON EDITOR STYLES
+   
+   This file defines styles for:
+   1. Navigation preview displays
+   2. Image management grid
+   3. JSON configuration editor
+   4. Social media link items
+   5. Empty states
+   
+   These components are used in their respective tabs
+   (Nav, Footer, Images, JSON panels).
+   
+   ============================================ */
+
+/* 
+   ==========================================================================
+   NAVIGATION PREVIEW
+   Preview display of navigation links in editor
+   ========================================================================== */
+
+/* .nav-preview - Navigation preview container
+   - Flexbox for horizontal layout
+   - Start alignment (left)
+   - Centered items vertically
+   - Padding: 10px
+   - White background
+   - Border radius: 4px
+   - Horizontal overflow scrolling for long navs */
+.nav-preview {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid rgba(18, 37, 96, 0.15);
+  border-radius: 4px;
+  overflow-x: auto;
+}
+
+/* .nav-list - Unordered list for nav items
+   - Flexbox for horizontal layout
+   - Gap: 1.5rem between items
+   - Centered items vertically
+   - No list style (bullets)
+   - Allows wrapping for many items
+   - Visible overflow
+   - Reset margins and padding */
+.nav-list {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  list-style: none;
+  flex-wrap: wrap;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+}
+
+/* .nav-list li - List items in nav list
+   - Inline display for horizontal layout */
+.nav-list li {
+  display: inline;
+}
+
+/* .nav-preview a - Links in navigation preview
+   - No text decoration
+   - Royal blue color
+   - Bold font weight
+   - Font size: 1rem
+   - Smooth transition
+   - Padding for clickable area */
+.nav-preview a {
+  text-decoration: none;
+  color: #122560;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: all 0.3s;
+  padding: 0.5rem 1rem;
+}
+
+/* .nav-preview a:hover - Link hover state
+   - Deep red color on hover
+   - Provides feedback */
+.nav-preview a:hover {
+  color: #5b0a14;
+}
+
+/* .nav-preview a.button - Button-style links in nav
+   - Deep red background (important to override)
+   - White text (important to override)
+   - Larger padding for button appearance
+   - Large border radius: 12px
+   - Box shadow for depth
+   - Prevents wrapping
+   - Margins for spacing from other links */
+.nav-preview a.button {
+  background-color: #5b0a14 !important;
+  color: #ffffff !important;
+  padding: 0.6rem 1.4rem;
+  border-radius: 12px;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(18, 37, 96, 0.3);
+  white-space: nowrap;
+  margin-left: 50px;
+  margin-right: 50px;
+}
+
+/* .nav-preview a.button:hover - Button hover state
+   - Royal blue background on hover
+   - Slight upward movement
+   - White text */
+.nav-preview a.button:hover {
+  background-color: #122560 !important;
+  transform: translateY(-2px);
+  color: #ffffff;
+}
+
+/* 
+   ==========================================================================
+   IMAGES GRID
+   Grid display for uploaded images
+   ========================================================================== */
+
+/* .images-grid - Grid container for images
+   - CSS Grid for responsive columns
+   - Auto-fill with minimum 120px columns
+   - Gap: 12px between images
+   - Top margin for spacing
+   - Dotted border to indicate drop zone
+   - Border radius: 6px
+   - Padding inside the grid area */
+.images-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+  border: 2px dotted rgba(18, 37, 96, 0.15);
+  border-radius: 6px;
+  padding: 12px;
+}
+
+/* .image-thumb - Individual image thumbnail
+   - Position relative for absolute delete button
+   - Border for frame
+   - Border radius: 6px
+   - Hidden overflow for image */
+.image-thumb {
+  position: relative;
+  border: 1px solid rgba(18, 37, 96, 0.15);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* .image-thumb img - Image element
+   - Full width of thumbnail
+   - Fixed height: 80px
+   - object-fit: cover maintains aspect ratio */
+.image-thumb img {
+  width: 100%;
+  height: 80px;
+  object-fit: cover;
+}
+
+/* .image-thumb .image-name - Filename label
+   - Small font size: 0.7rem
+   - Padding for spacing
+   - White background for readability
+   - Overflow handling
+   - Text overflow ellipsis for long names
+   - No text wrapping */
+.image-thumb .image-name {
+  font-size: 0.7rem;
+  padding: 4px;
+  background: #ffffff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* .image-thumb .delete-image - Delete button
+   - Positioned absolute to top-right
+   - Small offset for visibility
+   - Small padding
+   - Deep red background
+   - White text
+   - No border
+   - Border radius: 3px
+   - Pointer cursor
+   - Small font size */
+.image-thumb .delete-image {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  padding: 2px 6px;
+  background: #5b0a14;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 0.7rem;
+}
+
+/* .upload-area - Upload drop zone
+   - Important flag to override other styles
+   - Dashed border indicates drop zone
+   - Border radius: 6px
+   - Padding for size
+   - Centered text
+   - Pointer cursor */
+.upload-area {
+  border: 2px dashed #122560 !important;
+  border-radius: 6px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* .upload-area:hover - Upload area hover
+   - Blue border on hover
+   - Visual feedback for drop targeting */
+.upload-area:hover {
+  border-color: #122560 !important;
+}
+
+/* 
+   ==========================================================================
+   JSON EDITOR
+   Configuration JSON editing area
+   ========================================================================== */
+
+/* .json-textarea - JSON text input area
+   - Full width of container
+   - Tall minimum height for large JSON
+   - Monospace font for code editing
+   - Font size: 0.85rem
+   - Padding for inner spacing
+   - Border for frame
+   - Border radius: 4px
+   - Vertical resize only */
+.json-textarea {
+  width: 100%;
+  min-height: 500px;
+  font-family: monospace;
+  font-size: 0.85rem;
+  padding: 12px;
+  border: 1px solid rgba(18, 37, 96, 0.15);
+  border-radius: 4px;
+  resize: vertical;
+}
+
+/* .json-editors-row - Container for multiple JSON editors
+   - Flexbox for side-by-side layout
+   - Gap: 20px between editors
+   - Full width */
+.json-editors-row {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+}
+
+/* .json-editor-card - Individual JSON editor card
+   - flex: 1 fills equal space
+   - min-width: 0 prevents overflow */
+.json-editor-card {
+  flex: 1;
+  min-width: 0;
+}
+
+/* .empty-state - Empty content message
+   - Centered text
+   - Large padding
+   - Grey text color
+   - Shown when no content exists */
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  color: #888;
+}
+
+/* 
+   ==========================================================================
+   SOCIAL ITEMS
+   Social media link form items
+   ========================================================================== */
+
+/* .social-item - Container for social link
+   - Flexbox for horizontal layout
+   - Centered items vertically
+   - Gap: 10px between elements
+   - Padding for spacing
+   - Light grey background
+   - Border radius: 4px
+   - Bottom margin for spacing */
+.social-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: #f9f9f9;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+/* .social-item .social-label - Label for social input
+   - Fixed width for alignment
+   - Font size: 0.85rem
+   - Semi-bold font weight
+   - Grey text color */
+.social-item .social-label {
+  width: 80px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #666;
+}
+
+/* .social-item .social-url - URL input field
+   - flex: 1 fills remaining space */
+.social-item .social-url {
+  flex: 1;
+}
+
+/* 
+   ==========================================================================
+   ADD PAGE BUTTON
+   Button to add new pages
+   ========================================================================== */
+
+/* .add-page-btn - Add new page button
+   - Small padding for compact size
+   - Royal blue background
+   - White text
+   - No border
+   - Border radius: 4px
+   - Pointer cursor
+   - Font size: 0.8rem */
+.add-page-btn {
+  padding: 6px 12px;
+  background: #122560;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}

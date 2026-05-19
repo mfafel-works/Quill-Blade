@@ -1,0 +1,159 @@
+/* ============================================
+   HERO DEDICATED STYLES
+   Hardcoded colors to ensure display.
+   ============================================ */
+
+/* ============================================
+   HERO (Homepage)
+   ============================================ */
+.hero {
+  background: transparent;
+  color: #000000;
+  padding: 5rem 2rem 3rem;
+  text-align: center;
+  margin: 1rem 0;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.hero h1 {
+  font-family: "Bona Nova", serif;
+  font-size: 80.5px;
+  margin-bottom: 1rem;
+  font-weight: 400;
+  position: relative;
+  color: #2b1b12;
+  letter-spacing: 0.01em;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero-p {
+  color: #2b1b12 !important;
+  box-sizing: border-box;
+  margin: 0 auto 2rem;
+}
+
+/* ============================================
+    CENTERED BANNER
+    ============================================ */
+.centered-banner {
+  background: transparent;
+  color: #2b1b12;
+  padding: 5rem 0 3rem;
+  text-align: center;
+  max-width: 65%;
+  margin: 1rem auto;
+  box-sizing: border-box;
+}
+
+.centered-banner.centered-banner-compact {
+  padding: 1rem 0 1rem;
+  max-width: 65%;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+  display: block;
+}
+
+.centered-banner h1,
+.centered-banner .hero-p,
+.centered-banner p {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.centered-banner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.centered-banner h1 {
+  font-family: "Bona Nova", serif;
+  font-size: 80.5px;
+  margin-bottom: 1rem;
+  font-weight: 400;
+  position: relative;
+  color: #2b1b12;
+  letter-spacing: 0.01em;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.centered-banner.centered-banner-compact h1 {
+  font-size: 72px;
+  margin-bottom: 0.5rem;
+}
+
+.centered-banner p,
+.centered-banner .subheading {
+  font-family: "Bona Nova", serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: normal;
+  letter-spacing: normal;
+  opacity: 1;
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  position: relative;
+  color: #2b1b12 !important;
+  box-sizing: border-box;
+}
+
+.centered-banner .hero-p {
+  color: #2b1b12 !important;
+}
+
+.centered-banner.centered-banner-compact p,
+.centered-banner.centered-banner-compact .hero-p {
+  font-size: 24px;
+  margin-bottom: 0;
+}
+
+.centered-banner .cta-button {
+  display: inline-block;
+  padding: 12px 24px;
+  background: #5b0a14;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-family: "Bona Nova", serif;
+  transition: all 0.3s;
+}
+
+.centered-banner .cta-button:hover {
+  background: #122560;
+}
+
+/* ============================================
+   MOBILE RESPONSIVE
+   ============================================ */
+@media (max-width: 927px) {
+  .hero h1 {
+    font-size: 56px !important;
+  }
+  
+  .hero p {
+    font-size: 24px;
+    padding: 0 1rem;
+  }
+  
+  .hero-p {
+    font-size: 24px;
+  }
+}
+
+/* ============================================
+   END HERO
+   ============================================ */

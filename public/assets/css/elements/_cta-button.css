@@ -1,0 +1,31 @@
+/* ============================================
+   CTA BUTTON ELEMENT DEDICATED STYLES
+   Hardcoded colors to ensure display.
+   ============================================ */
+
+/* ============================================
+   CTA BUTTON ELEMENT
+   ============================================ */
+.cta-button-element {
+  padding: 2rem 8%;
+  text-align: center;
+}
+
+.cta-button-element .btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background: #122560;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-family: "Bona Nova", serif;
+  transition: all 0.3s;
+}
+
+.cta-button-element .btn:hover {
+  background: #5b0a14;
+}
+
+/* ============================================
+   END CTA BUTTON ELEMENT
+   ============================================ */

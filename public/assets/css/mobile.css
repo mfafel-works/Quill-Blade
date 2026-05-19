@@ -1,0 +1,374 @@
+/* ============================================
+    MOBILE RESPONSIVE STYLES
+    Responsive adjustments for tablet and mobile devices.
+    
+    BREAKPOINTS USED:
+    - 1000px: Desktop/tablet boundary
+    - 768px: Primary breakpoint for tablet/mobile layout switch
+    - 500px: Small mobile devices
+    
+    HOW IT WORKS:
+    - Desktop (1001px+): Full desktop layout
+    - Tablet (769px-1000px): Transition zone
+    - Mobile (500px-768px): 1rem, 5% padding
+    - Small Mobile (500px and below): Full width 100%
+    ============================================ */
+
+/* Body padding for fixed navbar on mobile */
+body {
+    padding-top: 4rem;
+}
+
+/* ============================================
+    DESKTOP-SPECIFIC STYLES (1001px+)
+    Constrained widths for readability on large screens.
+    ============================================ */
+@media (min-width: 1001px) {
+    .centered-banner,
+    .centered-banner.centered-banner-compact {
+        max-width: 45%;
+        margin-top: 5rem;
+    }
+    
+    .content-section {
+        max-width: 800px;
+    }
+    
+    .centered-text {
+        max-width: 800px;
+    }
+    
+    .card-grid-container {
+        max-width: 900px;
+    }
+    
+    .contact-form,
+    .full-form {
+        max-width: 600px;
+    }
+    
+    .timeline-section,
+    .page-header {
+        max-width: 800px;
+    }
+}
+
+/* ============================================
+    927px BREAKPOINT - TABLET/MOBILE STYLES
+   Main responsive adjustments for smaller screens.
+   ============================================ */
+@media (max-width: 768px) {
+    
+    /* ---- NAVBAR ---- */
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 0.75rem 1rem;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+    }
+    
+    /* Hamburger menu icon - shows on mobile */
+    .hamburger {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        cursor: pointer;
+        padding: 8px;
+        z-index: 1001;
+    }
+    
+    /* Hamburger lines */
+    .hamburger span {
+        display: block;
+        width: 28px;
+        height: 3px;
+        background-color: #122560;
+        border-radius: 2px;
+        transition: all 0.3s;
+    }
+    
+    /* Hamburger transforms to X when open */
+    .hamburger.menu-open span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+    .hamburger.menu-open span:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger.menu-open span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px);
+    }
+    
+    /* ---- NAV LINKS DROPDOWN ---- */
+    /* Default state: hidden */
+    .nav-links {
+        display: none;
+        width: 80%;
+        max-width: 280px;
+        order: 3;
+        flex-direction: column;
+        /* Popup window style - separate from navbar */
+        background-color: rgba(248, 237, 228, 0.98);
+        backdrop-filter: blur(8px);
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        margin-top: 0.5rem;
+        padding: 0.5rem;
+        box-shadow: 0 12px 40px rgba(43, 27, 18, 0.35);
+        border-radius: 16px;
+        z-index: 1001;
+    }
+    
+    /* Active state (when hamburger clicked): show dropdown */
+    .nav-links.active {
+        display: flex;
+    }
+    
+    /* Each nav link item - NO divider line */
+    .nav-links li {
+        width: 100%;
+        text-align: center;
+    }
+    
+    /* Nav link styling - more smushed */
+    .nav-links a {
+        display: block;
+        padding: 0.6rem 0.75rem;
+        font-size: 1rem;
+        color: #122560;
+        text-decoration: none;
+        border-radius: 8px;
+    }
+    
+    /* Hover state */
+    .nav-links a:hover {
+        color: #5b0a14;
+        background-color: rgba(91, 10, 20, 0.08);
+    }
+    
+    /* Active/current page */
+    .nav-links a.active {
+        color: #5b0a14;
+        font-weight: bold;
+    }
+    
+    /* CTA button: solid red background */
+    .nav-links a.button {
+        background-color: #5b0a14;
+        color: #ffffff;
+        font-weight: bold;
+    }
+    
+    .nav-links a.button:hover {
+        background-color: #122560;
+        color: #ffffff;
+    }
+    
+    /* ---- MOBILE OVERLAY ---- */
+    /* Dark background behind dropdown when open */
+    .mobile-nav-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(43, 27, 18, 0.5);
+        z-index: 998;
+    }
+    
+    .mobile-nav-overlay.active {
+        display: block;
+    }
+
+}
+
+/* ============================================
+    SPLIT-VISUAL & SUBSCRIBE MOBILE STACKING
+    ============================================ */
+@media (max-width: 768px) {
+    /* ---- REDUCED TEXT SIZE (10% smaller) ---- */
+    .main-content {
+        font-size: 0.9em !important;
+    }
+    
+    /* Override hardcoded pixel sizes */
+    .centered-banner h1,
+    .full-form h1 {
+        font-size: 58.5px !important;
+    }
+
+    .centered-banner .hero-p,
+    .full-form .page-header > p {
+        font-size: 24px !important;
+    }
+
+    .subscribe-label {
+        font-size: 21.6px !important;
+    }
+
+    .subscribe-title {
+        font-size: 43.2px !important;
+    }
+
+    .subscribe-summary {
+        font-size: 21.6px !important;
+    }
+    
+/* ---- REMOVED: Tablet responsive padding constraints ---- */
+/* 
+    .centered-banner,
+    .centered-banner.centered-banner-compact,
+    .content-section,
+    .progress-tracker,
+    .card-grid,
+    .card-grid-container,
+    .contact-form,
+    .full-form,
+    .newsletter-form,
+    .full-form.newsletter-compact,
+    .centered-photo,
+    .responsive-image-container {
+        padding-left: 15% !important;
+        padding-right: 15% !important;
+    }
+*/
+    /* Subscribe banner uses padding (like desktop) */
+    .subscribe-banner {
+        padding: 1rem 20% !important;
+    }
+    
+    .split-visual-left,
+    .split-visual-right {
+        padding: 1rem 15% !important;
+    }
+
+    .split-visual-left .row {
+        flex-direction: column;
+        align-items: center;
+        margin-left: 0;
+        margin-right: 0;
+        gap: 1rem;
+    }
+
+    .split-visual-right .row {
+        flex-direction: column-reverse;
+        align-items: center;
+        margin-left: 0;
+        margin-right: 0;
+        gap: 1rem;
+    }
+
+    .split-visual-left .visual,
+    .split-visual-right .visual {
+        position: relative;
+        margin-left: 0;
+        margin-right: 0;
+        margin-top: 0;
+        margin-bottom: 0;
+        width: 100%;
+        max-width: 300px;
+        min-width: unset;
+    }
+
+    .split-visual-left .content,
+    .split-visual-right .content {
+        margin-left: 0;
+        margin-right: 0;
+        text-align: center;
+        width: 100%;
+    }
+
+    .split-visual-left,
+    .split-visual-right {
+        padding: 1rem;
+    }
+
+    .subscribe-row {
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+    }
+
+    .subscribe-content {
+        padding: 0.25rem;
+    }
+
+    .subscribe-form {
+        padding: 0.25rem;
+    }
+
+    .subscribe-banner {
+        padding: 1rem;
+    }
+    
+    /* Add top/bottom padding to match split-visuals */
+    .subscribe-banner {
+        padding-top: 1rem !important;
+        padding-bottom: 1rem !important;
+    }
+
+    .subscribe-content,
+    .subscribe-form {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* ============================================
+     500px BREAKPOINT - SMALL MOBILE
+     ============================================ */
+@media (max-width: 500px) {
+    
+    /* Smaller text for small screens */
+    .nav-links a {
+        font-size: 1rem;
+        padding: 0.85rem;
+    }
+    
+    /* Smaller hamburger */
+    .hamburger span {
+        width: 24px;
+    }
+    
+/* ---- RESPONSIVE PADDING ON SMALL MOBILE (0% padding = 100% content area) ---- */
+    .content-section,
+    .timeline-section,
+    .progress-tracker,
+    .card-grid,
+    .card-grid-container,
+    .contact-form,
+    .full-form,
+    .newsletter-form,
+    .full-form .page-header,
+    .newsletter-compact .page-header,
+    .page-header.compact,
+    .page-header,
+    .progress-container {
+        padding: 1rem 5% !important;
+        max-width: 100%;
+    }
+    
+    /* Content wrapper doesn't need extra top margin on mobile */
+    .content-wrapper {
+        margin-top: 50px !important;
+        border: none; !important;
+    }
+    
+/* Subscribe banner full width on mobile */
+    .subscribe-banner {
+        padding: 1rem 5% !important;
+    }
+    
+    .split-visual-left,
+    .split-visual-right {
+        padding: 1rem 5% !important;
+    }
+}

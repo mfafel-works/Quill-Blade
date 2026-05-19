@@ -1,0 +1,303 @@
+/* ============================================
+   NAVBAR DEDICATED STYLES
+   Hardcoded colors to ensure display.
+   ============================================ */
+
+/* ============================================
+   NAVIGATION BAR - BASE STYLES
+   ============================================ */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(248, 237, 228, 0.65);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 15px rgba(18, 37, 96, 0.2);
+  z-index: 1000;
+}
+
+@media (min-width: 1001px) {
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
+}
+
+/* ============================================
+   LOGO STYLES
+   ============================================ */
+.logo {
+  font-family: "Bona Nova", serif;
+  font-size: 2.3rem;
+  color: #122560;
+  text-decoration: none;
+  font-weight: bold;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo-text {
+  font-family: "Bona Nova", serif;
+  font-size: 1.84rem;
+  color: #122560;
+  font-weight: bold;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+}
+
+/* Logo image (replaces text logo) */
+.nav-logo {
+  height: 77px;
+  width: auto;
+}
+
+/* ============================================
+   HAMBURGER MENU
+   ============================================ */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 8.5px;
+  cursor: pointer;
+  padding: 10px;
+  flex-shrink: 0;
+  margin-left: 10px;
+}
+
+.hamburger span {
+  display: block;
+  width: 42.5px;
+  height: 5.1px;
+  background-color: #122560;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+/* Hamburger X animation when menu is open */
+.hamburger.menu-open span:nth-child(1) {
+  transform: rotate(45deg) translate(8.5px, 8.5px);
+}
+
+.hamburger.menu-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.menu-open span:nth-child(3) {
+  transform: rotate(-45deg) translate(8.5px, -8.5px);
+}
+
+/* ============================================
+   NAVIGATION LINKS
+   ============================================ */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 1.1rem;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #122560;
+  font-weight: bold;
+  font-size: 1.35rem;
+  transition: all 0.3s;
+  padding: 0.5rem 0;
+  background: transparent;
+  border: none;
+}
+
+.nav-links a:hover {
+  color: #5b0a14;
+}
+
+.nav-links a.active {
+  color: #5b0a14;
+  font-weight: bold;
+}
+
+/* CTA button style inside nav */
+.nav-links a.button {
+  background-color: #5b0a14;
+  color: #ffffff !important;
+  padding: 0.6rem 1.4rem;
+  border-radius: 12px;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(91, 10, 20, 0.3);
+  white-space: nowrap;
+  margin-left: 50px;
+  margin-right: 50px;
+  font-size: 1.21rem;
+  font-family: "Bona Nova", serif;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
+  border: none;
+  cursor: pointer;
+}
+
+.nav-links a.button:hover {
+  background-color: #122560;
+  transform: translateY(-2px);
+  color: #ffffff !important;
+}
+
+.nav-links a.button.active {
+  background-color: #122560;
+  color: #ffffff !important;
+}
+
+.nav-links a.button.active:hover {
+  background-color: #5b0a14;
+  box-shadow: 0 4px 15px rgba(91, 10, 20, 0.3);
+}
+
+/* ============================================
+   DROPDOWN MENU
+   ============================================ */
+.dropdown {
+  position: relative;
+}
+
+/* ============================================
+   NAVBAR - TABLET/MOBILE (max-width: 1000px)
+   ============================================ */
+@media (max-width: 1000px) {
+  .navbar {
+    flex-wrap: wrap;
+    padding: 0.75rem 1rem;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    padding: 8px;
+    z-index: 1001;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background-color: #122560;
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  .hamburger.menu-open span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .hamburger.menu-open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger.menu-open span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+
+  /* Nav links dropdown - popup style */
+  .nav-links {
+    display: none;
+    width: 80%;
+    max-width: 280px;
+    order: 3;
+    flex-direction: column;
+    background-color: rgba(248, 237, 228, 0.98);
+    backdrop-filter: blur(8px);
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    box-shadow: 0 12px 40px rgba(43, 27, 18, 0.35);
+    border-radius: 16px;
+    z-index: 1001;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links li {
+    width: 100%;
+    text-align: center;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 0.6rem 0.75rem;
+    font-size: 1rem;
+    color: #122560;
+    text-decoration: none;
+    border-radius: 8px;
+    width: 100%;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: #5b0a14;
+    background-color: rgba(91, 10, 20, 0.08);
+  }
+
+  .nav-links a.button {
+    background-color: #5b0a14;
+    color: #ffffff;
+    font-weight: bold;
+    margin: 0.5rem 0;
+  }
+
+  .nav-links a.button:hover {
+    background-color: #122560;
+    transform: none;
+  }
+}
+
+/* ============================================
+   NAVBAR - MOBILE OVERLAY
+   ============================================ */
+.mobile-nav-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(43, 27, 18, 0.5);
+  z-index: 998;
+}
+
+.mobile-nav-overlay.active {
+  display: block;
+}
+
+/* ============================================
+   END NAVBAR
+   ============================================ */

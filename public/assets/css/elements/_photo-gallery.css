@@ -1,0 +1,34 @@
+/* ============================================
+   PHOTO GALLERY DEDICATED STYLES
+   Hardcoded colors to ensure display.
+   ============================================ */
+
+/* ============================================
+   PHOTO GALLERY
+   ============================================ */
+.photo-gallery {
+  padding: 2rem 8%;
+}
+
+.photo-gallery.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.photo-gallery.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.photo-gallery img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+/* ============================================
+   END PHOTO GALLERY
+   ============================================ */

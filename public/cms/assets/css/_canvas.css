@@ -1,0 +1,253 @@
+/* ============================================
+   CMS EDITOR CANVAS STYLES
+   
+   This file defines styles for the main canvas area in the CMS editor.
+   The canvas is where users build their pages by:
+   - Dragging elements from the element library
+   - Dropping elements into the canvas
+   - Reordering elements
+   - Selecting and editing elements
+   
+   Key components:
+   - .canvas: The main editing area
+   - .canvas-header: Controls above the canvas (page selector, etc)
+   - .element-card: Individual rendered elements
+   - .element-card-actions: Edit/delete buttons on elements
+   - .bg-thumbnail: Background image previews
+   - .drop-indicator: Visual feedback for drop zones
+   
+   ============================================ */
+
+/* 
+   ==========================================================================
+   CANVAS CONTAINER
+   Main editing area where elements are placed
+   ========================================================================== */
+
+/* .canvas - Main canvas container
+   - flex: 1 fills available vertical space
+   - Padding: 16px for inner spacing
+   - Vertical overflow scrolling for long content
+   - Hidden horizontal overflow
+   - Flexbox column for vertical stacking
+   - Gap: 12px between elements
+   - Position relative for absolute children
+   - z-index: 1 for stacking context
+   - Full width
+   - flex-shrink: 0 prevents squishing */
+.canvas {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+/* .canvas.drag-over - Canvas during drag operation
+   - Dashed blue border as visual indicator
+   - Shows user where element will be dropped */
+.canvas.drag-over {
+  border: 2px dashed #122560;
+}
+
+/* 
+   ==========================================================================
+   CANVAS HEADER
+   Controls above the canvas (page selector, etc)
+   ========================================================================== */
+
+/* .canvas-header - Header row above canvas
+   - Flexbox for horizontal alignment
+   - Centered items vertically
+   - Gap: 12px between controls
+   - Padding: 10px
+   - White background
+   - Border radius: 6px
+   - Light border */
+.canvas-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  background: #ffffff;
+  border-radius: 6px;
+  border: 1px solid rgba(18, 37, 96, 0.15);
+}
+
+/* .canvas-header label - Labels in canvas header
+   - Font size: 0.85rem
+   - Grey text color */
+.canvas-header label {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* .canvas-header select, .canvas-header input - Form controls in header
+   - Padding: 6px vertical, 10px horizontal
+   - Border radius: 4px
+   - Uses inherit font family
+   - Font size: 0.85rem */
+.canvas-header select, 
+.canvas-header input {
+  padding: 6px 10px;
+  border: 1px solid rgba(18, 37, 96, 0.15);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+
+/* 
+   ==========================================================================
+   DROP INDICATOR
+   Visual feedback showing where element will be dropped
+   ========================================================================== */
+
+/* .drop-indicator - Drop zone indicator line
+   - Height: 4px for visibility
+   - Royal blue background
+   - Margin for spacing
+   - Border radius: 2px
+   - Hidden by default (opacity: 0)
+   - Smooth transition for fade in/out */
+.drop-indicator {
+  height: 4px;
+  background: #122560;
+  margin: 4px 0;
+  border-radius: 2px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+/* .drop-indicator.active - Visible drop indicator
+   - Fully visible (opacity: 1)
+   - Shows during drag when over valid drop zone */
+.drop-indicator.active {
+  opacity: 1;
+}
+
+/* 
+   ==========================================================================
+   ELEMENT CARDS
+   Rendered elements displayed in the canvas
+   ========================================================================== */
+
+/* .element-card - Individual element in canvas
+   - Position relative for absolute positioned actions
+   - Padding: 15px for inner spacing
+   - Bottom margin for spacing between cards
+   - White background
+   - Light grey border
+   - Border radius: 4px */
+.element-card {
+  position: relative;
+  padding: 15px;
+  margin-bottom: 15px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+/* .element-card:hover - Element hover state
+   - Blue border on hover
+   - Indicates element is interactive */
+.element-card:hover {
+  border-color: #122560;
+}
+
+/* .element-card.selected - Selected element
+   - Blue border to indicate selection
+   - Box shadow for glow effect
+   - 2px offset spread creates solid appearance */
+.element-card.selected {
+  border-color: #122560;
+  box-shadow: 0 0 0 2px rgba(18, 37, 96, 0.2);
+}
+
+/* 
+   ==========================================================================
+   ELEMENT CARD ACTIONS
+   Edit/delete buttons that appear on hover
+   ========================================================================== */
+
+/* .element-card-actions - Container for action buttons
+   - Positioned absolute to top-right of card
+   - Hidden by default (display: none)
+   - Shown on card hover */
+.element-card-actions {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: none;
+}
+
+/* .element-card:hover .element-card-actions - Show actions on hover
+   - Flexbox for button alignment
+   - Small gap between buttons */
+.element-card:hover .element-card-actions {
+  display: flex;
+  gap: 5px;
+}
+
+/* .element-card-actions button - Action buttons
+   - Small padding for compact size
+   - Font size: 0.75rem
+   - Light grey background
+   - No border
+   - Small border radius: 3px
+   - Pointer cursor */
+.element-card-actions button {
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  background: #eee;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+/* .element-card-actions .delete-btn - Delete button
+   - Deep red background for danger indication
+   - White text */
+.element-card-actions .delete-btn {
+  background: #5b0a14;
+  color: white;
+}
+
+/* .element-card-actions button:hover - Button hover state
+   - Darker grey background */
+.element-card-actions button:hover {
+  background: #ddd;
+}
+
+/* 
+   ==========================================================================
+   BACKGROUND THUMBNAIL
+   Preview of background image selection
+   ========================================================================== */
+
+/* .bg-thumbnail - Background image preview
+   - Top margin: 10px for spacing
+   - Max width: 200px for reasonable preview size
+   - Border radius: 4px
+   - Hidden overflow for image */
+.bg-thumbnail {
+  margin-top: 10px;
+  max-width: 200px;
+  border: 1px solid rgba(18, 37, 96, 0.15);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* .bg-thumbnail img - Image in thumbnail
+   - Full width of container
+   - Block display removes bottom gap */
+.bg-thumbnail img {
+  width: 100%;
+  display: block;
+}

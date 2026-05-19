@@ -1,0 +1,271 @@
+/* ============================================
+   CMS EDITOR MODAL & LOGIN STYLES
+   
+   This file defines styles for:
+   1. Modal dialogs - Pop-up dialogs for confirmations, forms
+   2. Login overlay - Full-screen login screen
+   3. Main editor visibility - Toggling editor display
+   
+   The login overlay is shown when users are not logged in.
+   Once logged in, the overlay is hidden and editor is shown.
+   
+   ============================================ */
+
+/* 
+   ==========================================================================
+   MODAL OVERLAY
+   Full-screen backdrop for modal dialogs
+   ========================================================================== */
+
+/* .modal-overlay - Backdrop for modal dialog
+   - Position fixed to cover entire viewport
+   - Stretches to all edges (top, left, right, bottom)
+   - Dark semi-transparent background (50% black)
+   - Hidden by default (display: none)
+   - Flexbox for centering modal content
+   - High z-index to appear above content */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* .modal-overlay.active - Active/shown modal overlay
+   - Display flex shows the overlay and centers content */
+.modal-overlay.active { 
+  display: flex; 
+}
+
+/* 
+   ==========================================================================
+   MODAL DIALOG
+   The actual modal content box
+   ========================================================================== */
+
+/* .modal - Modal content container
+   - Parchment-tinted background (#f8ede4)
+   - Border radius: 8px for rounded corners
+   - Padding: 20px for inner spacing
+   - Max width: 400px for readability
+   - Width: 90% for mobile responsiveness */
+.modal {
+  background: #f8ede4;
+  border-radius: 8px;
+  padding: 20px;
+  max-width: 400px;
+  width: 90%;
+}
+
+/* .modal h3 - Modal heading
+   - Bottom margin for spacing from content
+   - Royal blue color */
+.modal h3 {
+  margin-bottom: 16px;
+  color: #122560;
+}
+
+/* .modal-actions - Container for modal action buttons
+   - Flexbox for button alignment
+   - Right-aligned (flex-end)
+   - Gap: 10px between buttons
+   - Top margin for spacing from form */
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* .modal .form-group label - Labels inside modal forms
+   - Dark text color for readability */
+.modal .form-group label {
+  color: #2B1B12;
+}
+
+/* 
+   ==========================================================================
+   LOGIN OVERLAY
+   Full-screen login screen for authentication
+   ========================================================================== */
+
+/* #login-overlay - Full-screen login container
+   - Position fixed covering entire viewport
+   - Extends to all edges
+   - Blue gradient background (dark to lighter)
+   - Very high z-index to appear above everything
+   - Flexbox for centering content
+   - Column direction for vertical stacking */
+#login-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #122560 0%, #1a3a7a 100%);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+/* #login-overlay > div - Login form container
+   - White background for form
+   - Large padding: 2.5rem
+   - Border radius: 16px for rounded corners
+   - Max width: 400px for readability
+   - Width: 90% for mobile responsiveness
+   - Large box shadow for depth
+   - Centered text */
+#login-overlay > div {
+  background: #fff;
+  padding: 2.5rem;
+  border-radius: 16px;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  text-align: center;
+}
+
+/* #login-overlay .lock-icon - Lock icon container
+   - Fixed size: 60px square
+   - Royal blue background
+   - Circular shape (50% radius)
+   - Flexbox to center icon
+   - Centered horizontally with auto margins
+   - Bottom margin: 1.5rem for spacing */
+#login-overlay .lock-icon {
+  width: 60px;
+  height: 60px;
+  background: #122560;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+}
+
+/* #login-overlay h2 - Login heading
+   - Bottom margin for spacing
+   - Bona Nova serif font
+   - Royal blue color
+   - Font size: 1.5rem */
+#login-overlay h2 {
+  margin-bottom: 0.5rem;
+  font-family: 'Bona Nova', serif;
+  color: #122560;
+  font-size: 1.5rem;
+}
+
+/* #login-overlay p - Login instructions
+   - Bottom margin for spacing
+   - Grey text color
+   - Font size: 0.9rem */
+#login-overlay p {
+  margin-bottom: 1.5rem;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* #login-overlay input - Login form inputs
+   - Full width of container
+   - Padding for comfortable typing
+   - Bottom margin between inputs
+   - Light grey border
+   - Border radius: 8px
+   - Font size: 1rem
+   - Inherit font family
+   - Transition for focus effect
+   - Border box sizing */
+#login-overlay input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.75rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+/* #login-overlay input:focus - Login input focus state
+   - Royal blue border on focus
+   - Provides visual feedback */
+#login-overlay input:focus {
+  border-color: #122560;
+}
+
+/* #login-overlay button - Login submit button
+   - Full width for prominent button
+   - Padding for size
+   - Royal blue background
+   - White text
+   - No border
+   - Border radius: 8px
+   - Pointer cursor
+   - Large font size for visibility
+   - Semi-bold font weight
+   - Inherit font family
+   - Transition for hover effects
+   - Box shadow for depth */
+#login-overlay button {
+  width: 100%;
+  padding: 0.9rem;
+  background: #122560;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(18,37,96,0.3);
+}
+
+/* #login-error - Login error message
+   - Red text color for error indication
+   - Top margin for spacing
+   - Small font size
+   - Hidden by default */
+#login-error {
+  color: #c62828;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  display: none;
+}
+
+/* 
+   ==========================================================================
+   MAIN EDITOR VISIBILITY
+   Toggling editor display based on login state
+   ========================================================================== */
+
+/* .main-editor, #main-editor - Editor container default state
+   - Hidden by default until logged in
+   - Display none hides the editor */
+.main-editor,
+#main-editor {
+  display: none;
+}
+
+/* body.logged-in .main-editor, body.logged-in #main-editor - Show editor when logged in
+   - Display block shows the editor */
+body.logged-in .main-editor,
+body.logged-in #main-editor {
+  display: block;
+}
+
+/* body.logged-in #login-overlay - Hide login when logged in
+   - Display none removes the overlay */
+body.logged-in #login-overlay {
+  display: none;
+}

@@ -1,0 +1,90 @@
+/* ============================================
+   CMS EDITOR ELEMENT LIBRARY STYLES
+   
+   This file defines styles for the element library in the left panel.
+   The element library displays draggable elements that users
+   can drag onto the canvas to build their pages.
+   
+   Available elements include:
+   - Banner (centered, split, full-width)
+   - Text Block
+   - Image
+   - Video
+   - Quote
+   - Spacer
+   - Button
+   - Gallery
+   - Form
+   - Accordion
+   - And more...
+   
+   ============================================ */
+
+/* 
+   ==========================================================================
+   ELEMENT LIBRARY CONTAINER
+   Wrapper for the element library
+   ========================================================================== */
+
+/* .element-library - Container for element library
+   - Padding: 15px all around
+   - Provides spacing between elements and panel edges */
+.element-library {
+  padding: 15px;
+}
+
+/* .element-library h3 - Heading in element library
+   - Remove default margin
+   - Bottom margin: 15px for spacing
+   - Grey color (#888)
+   - Font size: 0.85rem
+   - Uppercase text transform for heading style
+   - Note: This is NOT the same as main editor h3 */
+.element-library h3 {
+  margin: 0 0 15px 0;
+  color: #888;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+/* 
+   ==========================================================================
+   ELEMENT ITEMS
+   Individual draggable elements in the library
+   ========================================================================== */
+
+/* .element-item - Individual draggable element
+   - Padding: 12px vertical, 15px horizontal
+   - Bottom margin: 8px for spacing between items
+   - Light grey background (#f5f5f5)
+   - Light grey border
+   - Border radius: 4px for rounded corners
+   - cursor: grab indicates draggable
+   - Smooth transition for hover effects */
+.element-item {
+  padding: 12px 15px;
+  margin-bottom: 8px;
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: grab;
+  transition: all 0.2s;
+}
+
+/* .element-item:hover - Element hover state
+   - Darker grey background (#e8e8e8)
+   - Blue border color on hover
+   - Provides visual feedback that element is interactive */
+.element-item:hover {
+  background: #e8e8e8;
+  border-color: #122560;
+}
+
+/* .element-item.dragging - Element being dragged
+   - Reduced opacity (50%) to show element is being moved
+   - Grey background
+   - cursor changes automatically during drag */
+.element-item.dragging {
+  opacity: 0.5;
+  background: #ddd;
+}

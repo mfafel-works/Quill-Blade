@@ -1,0 +1,173 @@
+/* ============================================
+   CMS EDITOR TAB STYLES
+   
+   This file defines styles for the main tab navigation
+   in the CMS editor. The editor uses a tabbed interface
+   with the following main tabs:
+   - Pages: Edit individual page content
+   - Welcome: Welcome/information page
+   - Nav: Edit navigation links
+   - Footer: Edit footer content
+   - Settings: Site-wide settings
+   - Images: Manage uploaded images
+   - JSON: Edit configuration JSON
+   
+   ============================================ */
+
+/* 
+   ==========================================================================
+   MAIN TAB NAVIGATION
+   Top-level tab bar for switching between editor sections
+   ========================================================================== */
+
+/* .main-tabs - Container for main navigation tabs
+   - Uses flexbox for horizontal layout
+   - White background to separate from content
+   - Bottom border to visually separate tabs from content
+   - Horizontal padding: 20px for spacing */
+.main-tabs {
+  display: flex;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+  padding: 0 20px;
+}
+
+/* .main-tab - Individual tab buttons
+   - Padding: 12px vertical, 20px horizontal
+   - No border (using bottom border for active state instead)
+   - No background (transparent)
+   - Pointer cursor to indicate clickability
+   - Font size: 0.9rem
+   - Grey text color (#666)
+   - Transparent bottom border (3px) for active state animation */
+.main-tab {
+  padding: 12px 20px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #666;
+  border-bottom: 2px solid transparent;
+}
+
+/* .main-tab:hover - Tab hover state
+   - Changes text color to royal blue
+   - Provides visual feedback */
+.main-tab:hover { 
+  color: #122560; 
+}
+
+/* .main-tab.active - Active/selected tab
+   - Royal blue text color
+   - Blue bottom border to indicate selected state
+   - Creates visual indicator of current tab */
+.main-tab.active { 
+  color: #122560; 
+  border-bottom-color: #122560; 
+}
+
+/* 
+   ==========================================================================
+   TAB CONTENT PANELS
+   Container styles for each tab's content area
+   ========================================================================== */
+
+/* .tab-content - Default state for all tab panels
+   - Hidden by default (display: none)
+   - Shown when .active class is added via JavaScript */
+.tab-content { 
+  display: none; 
+}
+
+/* .tab-content.active - Active/visible tab panel
+   - Uses flexbox for layout
+   - flex: 1 makes it fill available space
+   - This allows panels to adapt to container height */
+.tab-content.active { 
+  display: flex; 
+  flex: 1; 
+}
+
+/* 
+   ==========================================================================
+   SPECIFIC TAB PANELS
+   Individual styling for each tab's content area
+   ========================================================================== */
+
+/* Nav, Footer, Settings, Images, JSON tab content
+   These panels share common styling:
+   - Padding: 20px
+   - Full width
+   - Scrollable vertically */
+.nav-tab-content, 
+.footer-tab-content, 
+.settings-tab-content, 
+.images-tab-content, 
+.json-tab-content {
+  padding: 20px;
+  width: 100%;
+  overflow-y: auto;
+}
+
+/* .tab-content.active#pages-panel - Pages tab panel
+   - Uses flexbox layout
+   - Hides overflow to prevent scrolling issues
+   - This panel contains the left/center/right editor layout */
+.tab-content.active#pages-panel {
+  display: flex;
+  overflow: hidden;
+}
+
+/* .tab-content.active#welcome-panel - Welcome tab panel
+   - Column flex direction for stacked content
+   - Allows scrolling within the panel
+   - Sets minimum height to calc(100vh - 120px)
+     to fill remaining viewport height */
+.tab-content.active#welcome-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  width: 100%;
+  min-height: calc(100vh - 120px);
+}
+
+/* Nav, Footer, Settings, Images, JSON panels when active
+   - Block display for these specific panels
+   - Allows overflow scrolling */
+.tab-content.active#nav-panel,
+.tab-content.active#footer-panel,
+.tab-content.active#settings-panel,
+.tab-content.active#images-panel,
+.tab-content.active#json-panel {
+  display: block;
+  overflow: auto;
+}
+
+/* 
+   ==========================================================================
+   CENTERED TAB CONTENT
+   Container for centered/welcome content
+   ========================================================================== */
+
+/* .tab-centered - Centered content container
+   - Flexbox column layout
+   - Center align items horizontally
+   - Full width with max-width: 1000px
+   - Centered horizontally (margin: 0 auto)
+   - Padding: 40px vertical, 20px horizontal
+   - Box-sizing: border-box includes padding in width
+   - Centered text alignment
+   - NOTE: Uses same grey background as body (#f5f5f5)
+     The GIF/gradient is only on .welcome-content, not here */
+.tab-centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  box-sizing: border-box;
+  text-align: center;
+  background-color: #f5f5f5;
+}

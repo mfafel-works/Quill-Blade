@@ -1,0 +1,16 @@
+# Local configuration - contains API keys, do NOT commit
+config.local.php
+
+# Rate limit storage
+rate-limits/
+*.json
+
+# IDE/editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db

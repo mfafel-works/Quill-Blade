@@ -1,0 +1,251 @@
+/* ============================================
+   CMS EDITOR BASE STYLES
+   
+   This file contains the foundational styles for the CMS editor:
+   - CSS reset
+   - Base typography
+   - Button styles
+   - Element preview button styles
+   
+   These styles should be loaded first after _variables.css
+   as they provide the foundation for all other styles.
+   
+   ============================================ */
+
+/* 
+   ==========================================================================
+   CSS RESET
+   Basic reset to ensure consistent rendering across browsers
+   ========================================================================== */
+
+/* Apply border-box to all elements
+   This makes padding and border part of element's total width/height
+   instead of being added to it, making layout calculations easier */
+* {
+  box-sizing: border-box;
+}
+
+/* 
+   ==========================================================================
+   BASE TYPOGRAPHY
+   Default font settings for the CMS editor
+   ========================================================================== */
+
+/* Root body styles
+   - Remove default margins and padding
+   - Set default font family to Inter
+   - Set default font size to 14px
+   - Set default text color to dark grey
+   - Set default background to light grey (#f5f5f5)
+   This grey background shows BEHIND the welcome content,
+   with the GIF layered on top and gradient overlay on that. */
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #333;
+  background: #fff;
+}
+
+#main-editor {
+  background: #f5f5f5;
+}
+
+/* Main editor container specificity
+   Ensure the editor container uses the same typography
+   These styles are scoped to #main-editor to prevent affecting
+   the preview content inside the editor */
+#main-editor {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #333;
+  background: #f5f5f5;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Headings within the main editor
+   Use Bona Nova serif font for headings
+   Add bottom margin for spacing */
+#main-editor h1,
+#main-editor h2,
+#main-editor h3,
+#main-editor h4,
+#main-editor h5,
+#main-editor h6 {
+  font-family: 'Bona Nova', serif;
+  margin: 0 0 10px 0;
+}
+
+/* H3 within main editor (Affects card-grid rendering in canvas)
+   Use important to override other styles
+   Set font weight to 600 (semi-bold)
+   Set font size to 1rem (14px) */
+#main-editor h3 {
+  font-weight: 600;
+  font-size: 2rem;
+}
+
+/* 
+   ==========================================================================
+   BUTTON STYLES
+   Primary button classes for the CMS editor
+   ========================================================================== */
+
+/* .cms-btn - Base button class
+   Used as the base for all button styles
+   Common properties:
+   - Padding: 8px vertical, 16px horizontal
+   - No border by default
+   - Rounded corners (4px)
+   - Pointer cursor on hover
+   - Font size: 0.85rem
+   - Font weight: 500 (medium)
+   - Transition for smooth hover effects */
+.cms-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+/* .cms-btn-primary - Primary action button
+   Used for main actions like Save, Submit
+   - Background: royal-blue (#122560)
+   - Text color: white
+   - Uses !important to ensure precedence */
+.cms-btn-primary { 
+  background-color: #122560 !important; 
+  color: #ffffff !important; 
+}
+
+/* .cms-btn-primary:hover - Primary button hover state
+   Inverts colors on hover for visual feedback
+   - White background
+   - Royal blue text
+   - Blue border */
+.cms-btn-primary:hover { 
+  background-color: #ffffff !important; 
+  color: #122560 !important; 
+  border: 2px solid #122560 !important; 
+}
+
+/* .cms-btn-secondary - Secondary button
+   Used for cancel, reset, or less important actions
+   - Light grey background (#e0e0e0)
+   - Dark text */
+.cms-btn-secondary { 
+  background: #e0e0e0; 
+  color: #2B1B12; 
+}
+
+/* .cms-btn-secondary hover state
+   - Darker grey background (#ccc) */
+.cms-btn-secondary:hover { 
+  background: #ccc; 
+}
+
+/* .cms-btn-danger - Danger/delete button
+   Used for destructive actions like delete
+   - Deep red background (#5b0a14)
+   - White text */
+.cms-btn-danger { 
+  background-color: #5b0a14 !important; 
+  color: #ffffff !important; 
+}
+
+/* .cms-btn-danger hover state
+   Inverts colors on hover
+   - White background
+   - Red text and border */
+.cms-btn-danger:hover { 
+  background-color: #ffffff !important; 
+  color: #5b0a14 !important; 
+  border: 2px solid #5b0a14 !important; 
+}
+
+/* .cms-btn:disabled - Disabled button state
+   Used for buttons that are not yet actionable
+   - Reduced opacity (50%)
+   - No pointer cursor (not-allowed) */
+.cms-btn:disabled { 
+  opacity: 0.5; 
+  cursor: not-allowed; 
+}
+
+/* 
+   ==========================================================================
+   ELEMENT PREVIEW BUTTON STYLES
+   Buttons used in the preview/content area
+   These are scoped to .element-preview and .preview-content
+   to prevent affecting the editor UI buttons
+   ========================================================================== */
+
+/* Base preview button style
+    Applied to buttons inside preview content
+    - Slightly larger font (1rem)
+    - More padding for better touch target
+    - Margin for spacing between buttons */
+.element-preview .cms-btn,
+.preview-content .cms-btn,
+.element-preview .btn,
+.preview-content .btn {
+  padding: 8px 16px;
+  margin: 5px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+/* .cms-btn-red - Red action button for preview
+    Used in rendered page content
+    - Deep red background
+    - White text
+    - Red border */
+.element-preview .cms-btn-red,
+.preview-content .cms-btn-red,
+.element-preview .btn-red,
+.preview-content .btn-red {
+  background: #5b0a14;
+  color: white;
+  border: 2px solid #5b0a14;
+}
+
+/* .cms-btn-red hover state
+    Inverts colors for visual feedback */
+.element-preview .cms-btn-red:hover,
+.preview-content .cms-btn-red:hover,
+.element-preview .btn-red:hover,
+.preview-content .btn-red:hover {
+  background: #fff;
+  color: #5b0a14;
+}
+
+/* .cms-btn-outline - Outline style button for preview
+    Used in rendered page content
+    - Transparent background
+    - Red text
+    - Red border */
+.element-preview .cms-btn-outline,
+.preview-content .cms-btn-outline,
+.element-preview .btn-outline,
+.preview-content .btn-outline {
+  background: transparent;
+  color: #5b0a14;
+  border: 2px solid #5b0a14;
+}
+
+/* .cms-btn-outline hover state
+    Fills with color on hover */
+.element-preview .cms-btn-outline:hover,
+.preview-content .cms-btn-outline:hover,
+.element-preview .btn-outline:hover,
+.preview-content .btn-outline:hover {
+  background: #5b0a14;
+  color: white;
+}

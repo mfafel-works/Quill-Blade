@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>By Quill & Blade</title>
+  
+  <!-- Content Security Policy -->
+  <!-- IMPORTANT: UPDATE - Replace 'your-worker.your-account.workers.dev' with your actual worker URL -->
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://your-worker.your-account.workers.dev; frame-src https://challenges.cloudflare.com https://www.youtube.com https://youtube.com https://youtu.be https://player.vimeo.com; connect-src 'self' https://challenges.cloudflare.com https://*.cloudflare.com https://your-worker.your-account.workers.dev https://www.youtube.com https://youtube.com; worker-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; media-src https:; base-uri 'self';">
+  
+  <!-- Security Headers (uncomment when ready for production with HTTPS) -->
+  <!-- <meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains"> -->
+  <!-- <meta name="referrer-policy" content="strict-origin-when-cross-origin"> -->
+  
+  <!-- Uncomment the following lines if using SoundCloud embeds:
+  frame-src ... https://w.soundcloud.com; connect-src ... https://w.soundcloud.com;
+  -->
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/fav-1-favicon.png">
+  
+  <!-- Google Fonts (loaded first for performance) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bona+Nova:wght@400;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="home-page">
+  
+  <!-- Site-wide background overlay -->
+  <div class="site-overlay"></div>
+  
+  <!-- Navigation Container (populated by app.js) -->
+  <div id="nav-container"></div>
+  
+<!-- Page Elements - Three containers for layout flexibility -->
+  <div class="main-content">
+    <div class="content-wrapper">
+      <div id="page-elements-container-top"></div>
+      <div id="page-elements-container-middle"></div>
+    </div>
+  </div>
+
+  <div id="page-elements-container-bottom"></div>
+  
+  <!-- Footer Container (populated by app.js) -->
+  <div id="footer-container"></div>
+  
+  <!-- Loading Indicator -->
+  <div id="loading-indicator" class="loading" style="display: none;">
+    <div class="loading-spinner"></div>
+  </div>
+
+  <!-- =============================================================================
+       MAIN JAVASCRIPT FILE
+       =============================================================================
+       
+       This is the heart of the single-page application.
+       
+       HOW IT WORKS:
+       1. JavaScript loads this file
+       2. app.js reads config.json (all page/element data)
+       3. Hash router listens for URL changes (e.g., #about)
+       4. When hash changes, app.js renders the appropriate page
+       
+       KEY FEATURES:
+       - Hash-based routing (no server needed)
+       - Dynamic element rendering from CMS data
+       - Form handling (subscribes to MailerLite, contact via Resend)
+       - Site-wide bot protection via Cloudflare
+       - Responsive design
+       
+       ============================================================================= -->
+  <!-- Load all JS as regular scripts (in dependency order) -->
+  <!-- Core dependencies first -->
+  <script src="assets/js/form-handler.js"></script>
+  <script src="assets/js/forms.js"></script>
+  <script src="assets/js/elements.js"></script>
+  <!-- Application modules -->
+  <script src="assets/js/router.js"></script>
+  <script src="assets/js/nav.js"></script>
+  <script src="assets/js/settings.js"></script>
+  <script src="assets/js/footer.js"></script>
+  <script src="assets/js/pages.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <!-- Cloudflare Turnstile -->
+  <script src="assets/js/turnstile.js"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <!-- Main application entry -->
+  <script src="assets/js/index.js"></script>
+</body>
+</html>

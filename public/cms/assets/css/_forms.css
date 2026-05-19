@@ -1,0 +1,211 @@
+/* ============================================
+   CMS EDITOR FORM STYLES
+   
+   This file defines styles for form inputs and controls
+   used throughout the CMS editor.
+   
+   Form components include:
+   - Text inputs
+   - Textareas
+   - Select dropdowns
+   - Color pickers
+   - Array/ repeating groups
+   
+   These styles are used in:
+   - Properties panel
+   - Settings panels
+   - Section cards
+   
+   ============================================ */
+
+/* 
+   ==========================================================================
+   FORM GROUP CONTAINER
+   Wrapper for label + input combination
+   ========================================================================== */
+
+/* .form-group - Container for form field
+   - Bottom margin: 15px for spacing between groups
+   - Prevents last item from collapsing */
+.form-group {
+  margin-bottom: 15px;
+}
+
+/* .form-group label - Form field labels
+   - Block display for stacking above input
+   - Bottom margin: 5px for spacing
+   - Medium font weight for visibility
+   - Font size: 0.85rem
+   - Dark grey text */
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: #333;
+}
+
+/* 
+   ==========================================================================
+   FORM INPUTS
+   Text, textarea, and select inputs
+   ========================================================================== */
+
+/* .form-group input, .form-group textarea, .form-group select - Base input styles
+   - Full width of parent container
+   - Padding: 8px vertical, 10px horizontal
+   - Light grey border
+   - Border radius: 4px
+   - Font size: 0.9rem */
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+/* .form-group input:focus, .form-group textarea:focus, .form-group select:focus - Focus state
+   - Remove default outline
+   - Blue border on focus
+   - Provides focus indication */
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #122560;
+}
+
+/* .form-group textarea - Textarea specific
+   - Minimum height: 80px for multi-line content
+   - Vertical resize only (not horizontal) */
+.form-group textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* .form-group input[type="color"] - Color picker input
+   - Reduced padding for color input
+   - Fixed height: 35px
+   - Pointer cursor for interactivity */
+.form-group input[type="color"] {
+  padding: 2px;
+  height: 35px;
+  cursor: pointer;
+}
+
+/* 
+   ==========================================================================
+   COLOR INPUT WRAPPER
+   Container for color picker + swatches
+   ========================================================================== */
+
+/* .color-input-wrap - Wrapper for color input elements
+   - Flexbox for horizontal alignment
+   - Centered items vertically
+   - Gap: 10px between elements */
+.color-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* .color-swatches - Container for preset color swatches
+   - Flexbox for wrapping multiple swatches
+   - Wrap allows swatches to flow to next line
+   - Small gap: 5px between swatches
+   - Top margin for spacing from input */
+.color-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+/* .color-swatch - Individual preset color button
+   - Fixed size: 24px square
+   - Border radius: 3px
+   - Pointer cursor for clickability
+   - Light grey border */
+.color-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 3px;
+  cursor: pointer;
+  border: 1px solid #ddd;
+}
+
+/* .color-swatch:hover - Swatch hover state
+   - Scale up slightly for feedback
+   - Smooth transform transition */
+.color-swatch:hover {
+  transform: scale(1.1);
+}
+
+/* 
+   ==========================================================================
+   ARRAY GROUPS
+   Repeating form sections (e.g., multiple links)
+   ========================================================================== */
+
+/* .array-group - Container for repeating items
+   - Top margin: 15px for spacing
+   - Padding: 15px for inner spacing
+   - Light grey background (#f9f9f9)
+   - Border radius: 4px */
+.array-group {
+  margin-top: 15px;
+  padding: 15px;
+  background: #f9f9f9;
+  border-radius: 4px;
+}
+
+/* .array-group-header - Header for array group
+   - Flexbox for space-between alignment
+   - Centered items vertically
+   - Bottom margin for spacing */
+.array-group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+/* .array-group-header h4 - Heading in array group header
+   - Remove default margin
+   - Font size: 0.9rem */
+.array-group-header h4 {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* .array-item - Individual item in array group
+   - Padding: 15px for inner spacing
+   - White background
+   - Light grey border
+   - Border radius: 4px
+   - Bottom margin for spacing between items */
+.array-item {
+  padding: 15px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+/* .array-item-header - Header showing item index/number
+   - Semi-bold font
+   - Font size: 0.85rem
+   - Grey text color
+   - Bottom margin for spacing
+   - Bottom border to separate from content */
+.array-item-header {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #666;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #eee;
+}

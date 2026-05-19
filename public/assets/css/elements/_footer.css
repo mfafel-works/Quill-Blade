@@ -1,0 +1,119 @@
+/* ============================================
+   FOOTER DEDICATED STYLES
+   Hardcoded colors to ensure display.
+   ============================================ */
+
+/* ============================================
+   SITE FOOTER
+   ============================================ */
+footer,
+.site-footer {
+  background-color: rgba(0, 0, 0, 0);
+  color: #f8ede4;
+  padding: 2rem;
+  margin-top: 3rem;
+  font-weight: normal;
+  font-family: "Bona Nova", serif;
+}
+
+.footer-icons,
+.site-footer .icons {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.footer-icons a,
+.site-footer .icons a {
+  color: #f8ede4;
+  font-size: 32px;
+  transition: opacity 0.3s;
+}
+
+.footer-icons a:hover,
+.site-footer .icons a:hover {
+  opacity: 0.7;
+}
+
+.footer-main,
+.site-footer .main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.footer-name,
+.site-footer .name {
+  font-family: "Bona Nova", serif;
+  font-size: 24px;
+  font-weight: 400;
+  color: #f8ede4;
+}
+
+.footer-copyright,
+.site-footer .copyright {
+  font-family: "Bona Nova", serif;
+  font-size: 24px;
+  color: #f8ede4;
+}
+
+.footer-copyright a,
+.site-footer .copyright a {
+  color: #f8ede4;
+  text-decoration: none;
+}
+
+.footer-copyright a:hover,
+.site-footer .copyright a:hover {
+  text-decoration: underline;
+}
+
+/* Mobile/Tablet - 20% smaller */
+@media (max-width: 768px) {
+  .site-footer{
+    display: inline-flex;
+    flex-shrink: 1;
+  }
+  footer,
+  .site-footer {
+    padding: 0.25rem;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+  }
+  
+  .footer-icons,
+  .site-footer .icons {
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .footer-icons a,
+  .site-footer .icons a {
+    font-size: 26px;
+  }
+  
+  .footer-main,
+  .site-footer .main {
+    gap: 0.8rem;
+    padding: 0 1rem;
+  }
+  
+  .footer-name,
+  .site-footer .name {
+    font-size: 19px;
+  }
+  
+  .footer-copyright,
+  .site-footer .copyright {
+    font-size: 19px;
+  }
+}
+
+/* ============================================
+   END FOOTER
+   ============================================ */

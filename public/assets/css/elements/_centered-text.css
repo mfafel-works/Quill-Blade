@@ -1,0 +1,32 @@
+/* ============================================
+   CENTERED TEXT DEDICATED STYLES
+   Hardcoded colors to ensure display.
+   ============================================ */
+
+/* ============================================
+   CENTERED TEXT
+   ============================================ */
+.centered-text {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1.75rem 1rem;
+}
+
+.centered-text .paragraphs p,
+.content-section .card p {
+  font-size: 22px;
+  color: #2b1b12;
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+.centered-text .signature,
+.content-section .signature {
+  font-size: 22px;
+  color: #2b1b12;
+  margin-top: 1rem;
+}
+
+/* ============================================
+   END CENTERED TEXT
+   ============================================ */

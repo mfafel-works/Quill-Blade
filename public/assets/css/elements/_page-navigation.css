@@ -1,0 +1,174 @@
+/* ============================================
+   PAGE NAVIGATION DEDICATED STYLES
+   ============================================ */
+
+.page-navigation {
+  
+  text-align: center;
+}
+
+/* Override ALL hover/link states with !important to prevent wavy height issue */
+.page-navigation a,
+.page-navigation a:link,
+.page-navigation a:visited,
+.page-navigation a:hover,
+.page-navigation a:active,
+.page-nav-page-num,
+.page-nav-page-num:link,
+.page-nav-page-num:visited,
+.page-nav-page-num:hover,
+.page-nav-page-num:active,
+.page-nav-ellipsis,
+.page-nav-ellipsis:link,
+.page-nav-ellipsis:visited,
+.page-nav-ellipsis:hover,
+.page-nav-ellipsis:active {
+  transform: none !important;
+  transition: none !important;
+  font-size: 0.9rem !important;
+}
+
+.page-nav-inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.page-nav-prev,
+.page-nav-next {
+  padding: 0.45rem 0.8rem;
+  background: #122560;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  transition: all 0.3s;
+  line-height: 0.9rem;
+}
+
+.page-nav-prev:hover,
+.page-nav-next:hover {
+  background: #5b0a14;
+  color: #fff;
+}
+
+.page-nav-spacer {
+  display: none;
+}
+
+.page-nav-page-num {
+  font-family: 'Inter', sans-serif;
+  padding: 0.15rem 0.25rem;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #122560;
+  text-decoration: none;
+  transition: none;
+}
+.page-nav-page-num a{
+  font-size: 0.9rem;
+}
+.page-nav-page-num:visited {
+  color: #122560;
+}
+/*
+.page-nav-page-num:link,
+.page-nav-page-num:visited,
+.page-nav-page-num:hover {
+  transform: none;
+  transition: color 0.2s;
+}
+*/
+.page-nav-page-num:hover {
+  color: #5b0a14;
+}
+
+.page-nav-page-num.current {
+  color: #5b0a14;
+  cursor: default;
+  text-decoration: underline;
+  font-size: 0.9rem;
+}
+
+/* Ellipsis dropdown */
+.page-nav-ellipsis {
+  font-family: 'Inter', sans-serif;
+  padding: 0.15rem 0.25rem;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #122560;
+  cursor: pointer;
+  position: relative;
+}
+
+.page-nav-ellipsis:hover .page-nav-dropdown {
+  display: flex;
+  flex-direction: column;
+}
+
+.page-nav-dropdown {
+  display: none;
+  position: absolute;
+  background: #f8ede4;
+  border: 1px solid #122560;
+  border-radius: 4px;
+  padding: 0.4rem;
+  min-width: 60px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  z-index: 100;
+}
+
+.page-nav-dropdown a {
+  display: flex;
+  flex-direction: column;
+  color: #122560;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.page-nav-dropdown a:hover {
+  background: #122560;
+  color: #fff;
+}
+
+/* Mobile responsive */
+@media (max-width: 480px) {
+  .page-navigation {
+    padding: 0.4rem;
+  }
+  
+  .page-nav-inner {
+    gap: 0.15rem;
+    max-width: 100%;
+  }
+  
+  .page-nav-prev,
+  .page-nav-next {
+    padding: 0.25rem 0.4rem;
+    font-size: 0.7rem;
+    border-radius: 3px;
+  }
+  
+  .page-nav-page-num {
+    
+    font-size: 0.9rem;
+  }
+  
+  .page-nav-ellipsis {
+    padding: 0.1rem 0.2rem;
+    font-size: 0.9rem;
+  }
+  
+  .page-nav-dropdown {
+    min-width: 50px;
+  }
+  
+  .page-nav-dropdown a {
+    font-size: 0.9rem;
+  }
+}

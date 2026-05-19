@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CMS Editor - By Quill & Blade</title>
+  
+  <!-- Content Security Policy -->
+  <!-- IMPORTANT: UPDATE - Replace 'your-worker.your-account.workers.dev' with your actual worker URL -->
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://your-worker.your-account.workers.dev; frame-src https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com https://*.cloudflare.com https://your-worker.your-account.workers.dev; worker-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; base-uri 'self';">
+  
+  <link rel="icon" type="image/png" href="../assets/images/fav-1-favicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/cms.css">
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Bona+Nova:wght@400;700&family=Bona+Nova+SC:wght@400;700&family=Inter:wght@400;500&display=swap');
+
+    /* Reset text-shadow from site CSS */
+    #main-editor,
+    #main-editor * {
+      text-shadow: none !important;
+      box-shadow: none !important;
+    }
+
+    :root {
+      --royal-blue: #122560;
+      --parchment: #E1CFBF;
+
+      --color-primary: #122560;
+      --color-accent: #5b0a14;
+
+      --white: #ffffff;
+      --text-dark: #2B1B12;
+      --deep-red: #5b0a14;
+      --card-bg: rgba(248, 237, 228, 0.75);
+      --border: rgba(18, 37, 96, 0.15);
+      --left-panel: 22%;
+      --right-panel: 40%;
+    }
+
+
+
+    .main-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 3px;
+      padding: 0 16px;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .main-tab {
+      padding: 10px 16px;
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      font-family: 'Bona Nova', serif;
+      font-size: 0.9rem;
+      color: #666;
+      transition: 0.2s;
+    }
+
+    .main-tab:hover { color: var(--royal-blue); }
+    .main-tab.active { color: var(--royal-blue); border-bottom-color: var(--royal-blue); }
+
+    .editor-container {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .left-panel {
+      width: 22%;
+      min-width: 180px;
+      max-width: 250px;
+      background: var(--white);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      height: calc(100vh - 120px);
+    }
+
+    .element-library {
+      padding: 12px;
+      padding-bottom: 80px;
+      flex-shrink: 0;
+    }
+
+    .element-library h3 {
+      font-size: 0.85rem;
+      color: #888;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .element-item {
+      padding: 8px 10px;
+      margin-bottom: 4px;
+      background: #f5f5f5;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      color: var(--text-dark);
+      transition: 0.2s;
+    }
+
+    .element-item:hover {
+      background: var(--parchment);
+      color: var(--royal-blue);
+    }
+
+    .element-item.dragging {
+      opacity: 0.5;
+      background: var(--royal-blue);
+      color: white;
+    }
+
+    .canvas.drag-over {
+      border: 2px dashed var(--royal-blue);
+    }
+
+    .drop-indicator {
+      height: 4px;
+      background: var(--royal-blue);
+      margin: 4px 0;
+      border-radius: 2px;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .drop-indicator.active {
+      opacity: 1;
+    }
+
+    .page-tabs {
+      display: flex;
+      gap: 2px;
+      padding: 8px 12px;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      overflow-y: hidden;
+      flex-wrap: nowrap;
+      scrollbar-width: thin;
+      scrollbar-color: #ccc transparent;
+    }
+
+    .page-tabs::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .page-tabs::-webkit-scrollbar-thumb {
+      background: #ccc;
+      border-radius: 3px;
+    }
+
+    .page-tabs::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .page-tab {
+      padding: 6px 12px;
+      background: #eee;
+      border: none;
+      border-radius: 4px 4px 0 0;
+      cursor: pointer;
+      font-size: 0.8rem;
+      color: #666;
+      white-space: nowrap;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .page-tab:hover { background: #ddd; }
+    .page-tab.active { background: var(--royal-blue); color: white; }
+
+    .page-tab .delete-page {
+      font-size: 0.7rem;
+      opacity: 0.7;
+    }
+
+    .page-tab .delete-page:hover { opacity: 1; }
+
+    .page-tab-child {
+      margin-left: 15px;
+      background: #f0f0f0;
+      font-size: 0.75rem;
+    }
+
+    .page-tab-child.active {
+      background: #1a3380;
+    }
+
+    .canvas {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+      max-width: 100%;
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .canvas-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      background: var(--white);
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .canvas-header label {
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    .canvas-header select, .canvas-header input {
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.85rem;
+    }
+
+    .bg-thumbnail {
+      margin-top: 10px;
+      max-width: 200px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .bg-thumbnail img {
+      width: 100%;
+      display: block;
+    }
+
+    .page-settings-row {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .page-settings-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .page-settings-group label {
+      font-size: 0.8rem;
+      color: #666;
+      white-space: nowrap;
+    }
+
+    .page-settings-group select, .page-settings-group input {
+      padding: 5px 8px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.8rem;
+    }
+
+    .element-card {
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+      position: relative;
+    }
+
+    .element-card:hover { border-color: #ccc; }
+    .element-card.selected { border-color: var(--royal-blue); }
+
+    .element-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .element-card-type {
+      font-size: 0.75rem;
+      color: #888;
+      text-transform: uppercase;
+    }
+
+    .element-card-actions {
+      display: flex;
+      gap: 4px;
+    }
+
+    .element-card-actions button {
+      padding: 3px 6px;
+      background: #eee;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 0.75rem;
+    }
+
+    .element-card-actions button:hover { background: #ddd; }
+    .element-card-actions .delete-cms-btn:hover { background: var(--deep-red); color: white; }
+
+    /* .element-preview - Canvas element preview container
+   - Shows rendered elements in canvas */
+    .element-preview {
+      padding: 10px;
+      background: #f9f9f9;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      max-height: 250px;
+      overflow-y: auto;
+    }
+
+    .element-preview-wrapper {
+      max-width: 100%;
+    }
+
+    .element-preview-inner {
+      max-width: 66.67% !important;
+      margin: 0 auto;
+    }
+
+    /* Desktop viewport (canvas gets ~60% = will always be wide enough for "desktop" mode) */
+    @media (min-width: 1001px) {
+      .canvas .element-preview-inner {
+        max-width: 100% !important;
+      }
+    }
+
+    /* Tablet: constrain to match site behavior */
+    @media (max-width: 1000px) {
+      .canvas .element-preview-inner {
+        max-width: 66.67% !important;
+      }
+    }
+
+    .properties-panel {
+      padding: 16px;
+    }
+
+    .properties-panel h3 {
+      font-size: 0.9rem;
+      color: #888;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      color: #666;
+      margin-bottom: 4px;
+    }
+
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.85rem;
+    }
+
+    .form-group textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .form-group input[type="color"] {
+      padding: 2px;
+      height: 36px;
+      width: 60px;
+    }
+
+    .form-group:has(.color-input-wrap) label {
+      display: block;
+      width: 100%;
+    }
+
+    .color-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .color-swatches {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .color-swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 1px solid #ccc;
+      transition: transform 0.15s;
+    }
+
+    .color-swatch:hover {
+      transform: scale(1.15);
+    }
+
+    .form-group input[type="checkbox"] {
+      width: auto;
+    }
+
+    .array-group {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: #fafafa;
+    }
+
+    .array-group-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .array-group-header h4 {
+      font-size: 0.8rem;
+      color: #666;
+    }
+
+    .array-item {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 8px;
+      margin-bottom: 8px;
+      background: var(--white);
+    }
+
+    .array-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.75rem;
+      color: #888;
+    }
+
+    .media-preview {
+      margin-top: 8px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .media-preview iframe {
+      width: 100%;
+      height: 150px;
+      border: none;
+    }
+
+    .tab-content { display: none; }
+    .tab-content.active { 
+      display: block; 
+      overflow: auto; 
+      background-color: #f5f5f5;
+    }
+
+    .tab-content.active#pages-panel {
+      display: flex;
+      overflow: hidden;
+    }
+
+    .tab-content.active#welcome-panel {
+      display: flex;
+      flex-direction: column;
+      overflow: auto;
+      width: 100%;
+      min-height: calc(100vh - 120px);
+    }
+
+    /* ============================================
+       TAB PANELS - Container for content on each tab
+       Uses block display, scrolling handled by overflow
+       NOTE: No GIF background here - only grey (#f5f5f5)
+       The GIF/gradient is only on .welcome-content
+       ============================================ */
+    .tab-content.active#nav-panel,
+    .tab-content.active#footer-panel,
+    .tab-content.active#settings-panel,
+    .tab-content.active#images-panel,
+    .tab-content.active#json-panel {
+      display: block;
+      overflow: auto;
+      background-color: #f5f5f5;
+    }
+
+    /* ============================================
+       TAB CENTERED - Wrapper inside each tab to constrain width
+       AND center section-cards using flex layout
+       ============================================ */
+    .tab-centered {
+      /* Flex column so direct children (section-cards) can be centered */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      /* Constrain width */
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      box-sizing: border-box;
+      text-align: center;
+      /* NOTE: Grey only - no GIF/gradient (same as body) */
+      background-color: #f5f5f5;
+    }
+
+    .welcome-content {
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      text-align: center;
+      /* Background: gradient overlay on top of GIF image */
+      background: linear-gradient(
+          rgba(255, 255, 255, 0.15),
+          rgba(255, 255, 255, 0.15)
+        ),
+        url("/assets/images/bg1.gif");
+      background-size: cover;
+      background-position: top center;
+      background-repeat: no-repeat;
+      background-attachment: scroll;
+    }
+
+    .welcome-box {
+      width: 100%;
+      max-width: 500px;
+      background: rgba(255, 255, 255, 0.25);
+      border: 2px solid rgba(225, 207, 191, 0.6);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(2px);
+      text-align: left;
+    }
+
+    .welcome-box h3 {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(225, 207, 191, 0.6);
+    }
+
+    .welcome-box ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .welcome-box li {
+      margin-bottom: 8px;
+      color: #333;
+      font-size: 0.9rem;
+    }
+
+    .instructions-box {
+      background: #f0f4ff;
+      border: 1px solid var(--royal-blue);
+      border-radius: 6px;
+      padding: 14px;
+      font-size: 0.85rem;
+      color: var(--text-dark);
+    }
+
+    .instructions-box p {
+      margin-bottom: 8px;
+    }
+
+    .instructions-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-guide {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.8rem;
+    }
+
+    .field-guide th, .field-guide td {
+      padding: 8px 10px;
+      text-align: left;
+      border: 1px solid #ddd;
+    }
+
+    .field-guide th {
+      background: var(--royal-blue);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .field-guide tr:nth-child(even) {
+      background: #f8f9fa;
+    }
+
+    .field-guide code {
+      background: #e9ecef;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 0.75rem;
+      color: #c7254e;
+    }
+
+    .welcome-content h1 {
+      color: #8B0000;
+      margin-bottom: 30px;
+      margin-top: 60px;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .welcome-content h1 .version {
+      font-size: 0.5em;
+      color: #5b0a14;
+      margin-left: 5px;
+      vertical-align: super;
+      line-height: 1;
+    }
+
+    .welcome-content h2 {
+      font-size: 1rem;
+      color: #5b0a14;
+      margin-bottom: 30px;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .welcome-content h3 {
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      margin: 20px 0 10px;
+    }
+
+    .welcome-content ul {
+      margin-left: 20px;
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    .welcome-content li {
+      margin-bottom: 8px;
+    }
+
+    .nav-tab-content, .footer-tab-content, .settings-tab-content, .images-tab-content, .json-tab-content {
+      padding: 40px 20px;
+      width: 100%;
+      overflow-y: auto;
+      text-align: center;
+      /* NOTE: Grey only - no GIF/gradient (same as body) */
+      background-color: #f5f5f5;
+    }
+
+    /* ============================================
+       SECTION CARD - Main container for each
+       content block on tabs (nav, footer, settings, etc)
+       ============================================ */
+    /* .section-card - Card container for CMS sections
+       - Explicit style to prevent site CSS override */
+    html .section-card,
+    .section-card {
+      background: rgba(255, 255, 255, 0.25) !important;
+      backdrop-filter: blur(2px) !important;
+      border: 2px solid rgba(225, 207, 191, 0.6) !important;
+      border-radius: 8px !important;
+      padding: 20px !important;
+      margin-bottom: 20px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      min-width: 750px !important;
+      max-width: 100% !important;
+      display: block !important;
+      box-sizing: border-box !important;
+    }
+
+    /* ============================================
+       SECTION CARD HEADINGS
+       ============================================ */
+    .section-card h3 {
+      /* Match other UI text sizes */
+      font-size: 1rem;
+      font-weight: 600;
+      color: #333;
+      /* Space below heading before content */
+      margin-bottom: 12px;
+    }
+
+.nav-item, .social-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      background: #f9f9f9;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .nav-item > label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #666;
+      text-transform: uppercase;
+      min-width: 40px;
+    }
+
+    .nav-item input, .nav-item select, .social-item input {
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.85rem;
+    }
+
+    .nav-item .nav-label { flex: 1; }
+    .nav-item .nav-href { width: 150px; }
+    .nav-item .nav-class { width: 120px; }
+
+    .nav-item button, .social-item button {
+      padding: 4px 8px;
+      background: #ddd;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .nav-item button:hover { background: #ccc; }
+    .nav-item button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .social-item .social-enable { width: auto; }
+    .social-item .social-label { 
+      width: 60px; 
+      font-weight: 600; 
+      font-size: 0.8rem;
+    }
+    .social-item .social-url { 
+      flex: 1; 
+      max-width: 180px;
+    }
+
+    .nav-preview {
+      background: rgba(248, 237, 228, 0.65);
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(3px);
+      padding: 1rem 2rem;
+      overflow: visible;
+    }
+
+/* .nav-list - Unordered list for nav items in CMS
+       - Explicit style to prevent site CSS override */
+    html .nav-list,
+    .nav-list {
+      display: flex !important;
+      gap: 1.5rem !important;
+      align-items: center !important;
+      list-style: none !important;
+      flex-wrap: wrap !important;
+      overflow: visible !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    html .nav-list li,
+    .nav-list li {
+      display: inline !important;
+    }
+
+    /* .nav-preview a - Links in CMS navigation preview
+       - Explicit style to prevent site CSS override */
+    html .nav-preview a,
+    .nav-preview a {
+      text-decoration: none !important;
+      color: #122560 !important;
+      font-weight: bold !important;
+      font-size: 1rem !important;
+      transition: all 0.3s !important;
+      padding: 0.5rem 1rem !important;
+    }
+
+    html .nav-preview a:hover,
+    .nav-preview a:hover {
+      color: #5b0a14 !important;
+    }
+
+    html .nav-preview a.button,
+    .nav-preview a.button {
+      background-color: #5b0a14 !important;
+      color: #ffffff !important;
+      padding: 0.6rem 1.4rem !important;
+      border-radius: 12px !important;
+      white-space: nowrap !important;
+      margin-left: 50px !important;
+      margin-right: 50px !important;
+    }
+
+    .nav-list li {
+      display: inline;
+    }
+
+    .nav-preview a {
+      text-decoration: none;
+      color: var(--royal-blue);
+      font-weight: bold;
+      font-size: 1rem;
+      transition: all 0.3s;
+      padding: 0.5rem 1rem;
+    }
+
+    .nav-preview a:hover {
+      color: #5b0a14;
+    }
+
+    .nav-preview a.button {
+      background-color: #5b0a14 !important;
+      color: #ffffff !important;
+      padding: 0.6rem 1.4rem;
+      border-radius: 12px;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(18, 37, 96, 0.3);
+      white-space: nowrap;
+      margin-left: 50px;
+      margin-right: 50px;
+    }
+
+    .nav-preview a.button:hover {
+      background-color: #122560 !important;
+      transform: translateY(-2px);
+      color: var(--white);
+    }
+
+    .images-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+      border: 2px dotted var(--border);
+      border-radius: 6px;
+      padding: 12px;
+    }
+
+    .image-thumb {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .image-thumb img {
+      width: 100%;
+      height: 80px;
+      object-fit: cover;
+    }
+
+    .image-thumb .image-name {
+      font-size: 0.7rem;
+      padding: 4px;
+      background: var(--white);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .image-thumb .delete-image {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      padding: 2px 6px;
+      background: var(--deep-red);
+      color: white;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 0.7rem;
+    }
+
+    .upload-area {
+      border: 2px dashed #122560 !important;
+      border-radius: 6px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .upload-area:hover {
+      border-color: #122560 !important;
+    }
+
+    .json-textarea {
+      width: 100%;
+      min-height: 500px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      resize: vertical;
+    }
+
+    .json-editors-row {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .json-editor-card {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .json-panel-container {
+      padding: 20px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      color: #888;
+    }
+
+    .add-page-cms-btn {
+      padding: 6px 12px;
+      background: var(--royal-blue);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal-overlay.active { display: flex; }
+
+    .modal {
+      background: #f8ede4;
+      border-radius: 8px;
+      padding: 20px;
+      max-width: 400px;
+      width: 90%;
+    }
+
+    .modal h3 {
+      margin-bottom: 16px;
+      color: var(--royal-blue);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .modal .form-group label {
+      color: #2B1B12;
+}
+
+/* Clean base editor layout */
+    .editor-container {
+      display: flex;
+      flex-wrap: nowrap;
+      width: 100%;
+      height: calc(100vh - 120px);
+      overflow: hidden;
+    }
+
+    /* Left panel - Elements (fixed base, responsive) */
+    .left-panel {
+      width: 22%;
+      min-width: 180px;
+      max-width: 250px;
+      background: var(--white);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+    }
+
+    /* Center panel - Canvas (flexible) */
+    .center-panel {
+      flex: 1;
+      min-width: 300px;
+      background: #fafafa;
+      overflow-y: auto;
+    }
+
+/* Clean base editor layout */
+    .editor-container {
+      display: flex;
+      flex-wrap: nowrap;
+      width: 100%;
+      height: calc(100vh - 120px);
+      overflow: hidden;
+    }
+
+    /* Left panel - Elements (fixed base, responsive) */
+    .left-panel {
+      width: 18%;
+      min-width: 150px;
+      max-width: 200px;
+      background: var(--white);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+    }
+
+    /* Center panel - Canvas (flexible) */
+    .center-panel {
+      flex: 1;
+      min-width: 250px;
+      background: #fafafa;
+      overflow-y: auto;
+    }
+
+    /* Right panel - Properties (fixed base, responsive) */
+    .right-panel {
+      width: 22%;
+      min-width: 200px;
+      max-width: 280px;
+      background: var(--white);
+      border-left: 1px solid var(--border);
+      overflow-y: auto;
+    }
+
+    .panel-close-cms-btn {
+      display: none;
+    }
+
+    .panel-close-indicator {
+      display: none;
+      margin-left: 5px;
+    }
+
+    /* Hidden by default - only shown with .visible class (when on Pages tab) */
+    .preview-only {
+      display: none;
+    }
+    
+    /* Show when .visible class is added (works in all screen sizes) */
+    .preview-only.visible {
+      display: inline-block !important;
+    }
+
+    /* Hidden by default - only shown in responsive with .visible class */
+    .tablet-toggle,
+    .mobile-toggle {
+      display: none;
+    }
+
+    /* Desktop (≥1025px): Hide toggle entirely */
+    @media (min-width: 1025px) {
+      .tablet-toggle,
+      .mobile-toggle {
+        display: none !important;
+      }
+      .tablet-toggle.visible,
+      .mobile-toggle.visible {
+        display: none !important;
+      }
+    }
+
+    body.left-panel-open .tablet-toggle .panel-close-indicator {
+      display: inline;
+    }
+
+    body.left-panel-open .tablet-toggle .fa-bars {
+      display: none;
+    }
+
+    @media (max-width: 1024px) {
+      .panel-close-cms-btn {
+        display: inline-block;
+      }
+    }
+
+/* ============================================
+       TABLET (≤1024px): Elements panel toggleable
+       ============================================ */
+    @media (max-width: 1024px) {
+      .editor-container {
+        position: relative;
+      }
+
+      .left-panel {
+        display: none;
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 40%;
+        min-width: 280px;
+        height: 100%;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        z-index: 1000;
+        box-shadow: 4px 0 20px rgba(0,0,0,0.2);
+      }
+
+      .left-panel.open {
+        display: block;
+      }
+
+      .right-panel {
+        display: none;
+        position: fixed;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: 40%;
+        min-width: 300px;
+        max-width: 400px;
+        height: 100%;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        z-index: 1000;
+        box-shadow: -4px 0 20px rgba(0,0,0,0.2);
+      }
+        top: 0;
+        bottom: 0;
+        width: 40%;
+        min-width: 300px;
+        max-width: 400px;
+        height: 100%;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        z-index: 1000;
+        box-shadow: -4px 0 20px rgba(0,0,0,0.2);
+      }
+
+      .right-panel.open {
+        display: block;
+      }
+
+      .center-panel {
+        width: 100%;
+      }
+
+      .panel-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 999;
+      }
+
+      .panel-overlay.open {
+        display: block;
+      }
+
+      /* Toggle buttons for tablet */
+     .tablet-toggle.visible,
+	 .mobile-toggle.visible {
+	 display: inline-block;
+	 
+      /* Desktop (≥1025px): Hide toggle entirely */
+      @media (min-width: 1025px) {
+        .tablet-toggle,
+        .mobile-toggle {
+          display: none !important;
+        }
+      }
+
+    /* ============================================
+       MOBILE (≤768px): Canvas only, panels as overlays
+       ============================================ */
+    @media (max-width: 768px) {
+      .editor-container {
+        position: relative;
+      }
+
+      .left-panel,
+      .right-panel {
+        display: none;
+        position: fixed;
+        top: 0 !important;
+        bottom: 0 !important;
+        left: auto !important;
+        right: auto !important;
+        width: 85%;
+        max-width: 320px;
+        height: 100vh !important;
+        overflow: auto !important;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-y;
+        pointer-events: auto;
+        z-index: 1000;
+        box-shadow: 4px 0 20px rgba(0,0,0,0.3);
+        background: #fff;
+      }
+
+      .left-panel {
+        left: 0 !important;
+        right: auto !important;
+      }
+
+      .right-panel {
+        right: 0 !important;
+        left: auto !important;
+      }
+
+      .left-panel {
+        left: 0;
+        height: 100%;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .right-panel {
+        right: 0;
+        left: auto;
+        height: 100%;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .left-panel.open,
+      .right-panel.open {
+        display: block;
+      }
+
+      .center-panel {
+        width: 100%;
+      }
+
+      .tablet-toggle {
+        display: none;
+      }
+      
+      /* Desktop (≥1025px): Hide toggle entirely */
+      @media (min-width: 1025px) {
+        .tablet-toggle,
+        .mobile-toggle {
+          display: none !important;
+        }
+      }
+      
+      .mobile-toggle {
+        display: inline-block !important;
+      }
+    }
+
+    /* ============================================
+       RESPONSIVE: Mobile (≤768px)
+       ============================================ */
+    @media (max-width: 768px) {
+      .left-panel,
+      .right-panel {
+        max-height: none;
+        overflow-y: visible;
+      }
+      
+      .page-tabs {
+        overflow-x: auto;
+      }
+      
+      .properties-panel {
+        max-height: none;
+        overflow-y: visible;
+      }
+      
+      /* Ensure toggle shows on mobile */
+      .tablet-toggle.visible,
+      .mobile-toggle.visible {
+        display: inline-block !important;
+      }
+    }
+
+    /* ============================================
+       RESPONSIVE: Tablet/Mobile tabs
+       ============================================ */
+    @media (max-width: 1024px) {
+      .tab-content.active {
+        overflow-y: auto;
+      }
+    }
+
+      .json-editors-row {
+        flex-direction: column;
+      }
+
+      .json-editor-card {
+        width: 100%;
+      }
+
+/* .nav-preview - Navigation preview container in CMS
+       - Explicit style to prevent site CSS override */
+    html .nav-preview,
+    .nav-preview {
+      display: flex !important;
+      justify-content: flex-start !important;
+      align-items: center !important;
+      padding: 10px !important;
+      background: #fff !important;
+      border: 1px solid rgba(18, 37, 96, 0.15) !important;
+      border-radius: 4px !important;
+      overflow-x: auto !important;
+    }
+
+    /* ============================================
+       RESPONSIVE: Mobile/Small screens (≤1000px)
+       Section cards take full width on mobile
+       ============================================ */
+    @media (max-width: 1000px) {
+      .section-card {
+        /* Full width on mobile so content isn't cramped */
+        width: 100%;
+        /* Remove minimum width restriction */
+        min-width: unset;
+      }
+    }
+
+    /* ============================================
+       RESPONSIVE: Nav items collapse on small mobile (≤800px)
+       ============================================ */
+    @media (max-width: 800px) {
+      .nav-item {
+        flex-wrap: wrap;
+      }
+
+      .nav-item > label {
+        width: 100%;
+        margin-bottom: 5px;
+      }
+
+      .nav-item input,
+      .nav-item select {
+        width: 100%;
+      }
+
+      .nav-item .nav-label,
+      .nav-item .nav-href,
+      .nav-item .nav-class {
+        width: 100%;
+        margin-bottom: 5px;
+      }
+
+      .nav-item .nav-actions {
+        width: 100%;
+        display: flex;
+        gap: 5px;
+        justify-content: flex-end;
+      }
+    }
+
+    /* ============================================
+       RESPONSIVE: Small mobile (480px)
+       ============================================ */
+    @media (max-width: 480px) {
+      .welcome-content { padding: 20px; }
+      .welcome-content h1 { font-size: 1.3rem; }
+      .welcome-content h2 { font-size: 0.85rem; }
+      .welcome-box { padding: 14px; width: 100%; }
+      .welcome-box h3 { font-size: 0.8rem; }
+      .welcome-box li { font-size: 0.8rem; }
+      .instructions-box { padding: 10px; font-size: 0.75rem; }
+      .cms-btn { padding: 5px 8px; font-size: 0.7rem; }
+      .section-card { padding: 12px; width: 100%; }
+      .json-textarea { min-height: 250px; font-size: 0.75rem; width: 100%; }
+      .images-grid { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); }
+      .image-thumb img { height: 60px; }
+      .social-item .social-label { width: 50px; font-size: 0.7rem; }
+      .social-item .social-url { max-width: 80px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Login Overlay -->
+<div id="login-overlay" style="position:fixed;top:0;left:0;right:0;bottom:0;background:linear-gradient(135deg, #122560 0%, #1a3a7a 100%);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;">
+  <div style="background:#fff;padding:2.5rem;border-radius:16px;max-width:400px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3);text-align:center;">
+    <div style="width:60px;height:60px;background:#122560;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;">
+      <i class="fas fa-lock" style="color:#fff;font-size:1.5rem;"></i>
+    </div>
+    <h2 style="margin-bottom:0.5rem;font-family:'Bona+Nova',serif;color:#122560;font-size:1.5rem;">CMS Editor</h2>
+    <p style="margin-bottom:1.5rem;color:#666;font-size:0.9rem;">Sign in to manage your content</p>
+    <input type="text" id="login-username" placeholder="Username" style="width:100%;padding:0.8rem 1rem;margin-bottom:0.75rem;border:2px solid #e0e0e0;border-radius:8px;font-size:1rem;font-family:inherit;transition:border-color 0.2s;box-sizing:border-box;" onfocus="this.style.borderColor='#122560'" onblur="this.style.borderColor='#e0e0e0'">
+    <input type="password" id="login-password" placeholder="Password" style="width:100%;padding:0.8rem 1rem;margin-bottom:0.75rem;border:2px solid #e0e0e0;border-radius:8px;font-size:1rem;font-family:inherit;transition:border-color 0.2s;box-sizing:border-box;" onfocus="this.style.borderColor='#122560'" onblur="this.style.borderColor='#e0e0e0'" onkeypress="if(event.key==='Enter')CMS.login()">
+    <!-- Turnstile for CMS login protection -->
+    <div id="cms-turnstile" class="cf-turnstile" data-sitekey="0x4AAAAAADIK_lPTl7aJ1ylS" style="margin-bottom: 1rem; display: flex; justify-content: center;"></div>
+    <button onclick="CMS.login()" style="width:100%;padding:0.9rem;background:#122560;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:1rem;font-weight:600;font-family:inherit;transition:all 0.2s;box-shadow:0 4px 12px rgba(18,37,96,0.3);">Sign In</button>
+    <p id="login-error" style="color:#c62828;margin-top:1rem;font-size:0.85rem;display:none;"></p>
+  </div>
+</div>
+
+<!-- Main Editor (hidden until logged in) -->
+<div id="main-editor" style="display:none;">
+  <div class="toolbar">
+    <div class="toolbar-title">CMS Editor</div>
+    <button class="tablet-toggle mobile-toggle cms-btn cms-btn-secondary pages-only" onclick="toggleLeftPanel()" title="Elements"><i class="fas fa-bars"></i> Elements <i class="fas fa-times panel-close-indicator"></i></button>
+    <button class="cms-btn cms-btn-secondary preview-only" onclick="openPreview()"><i class="fas fa-eye"></i> Preview</button>
+    <button class="cms-btn cms-btn-secondary" onclick="editor.reload()"><i class="fas fa-sync"></i> Reload</button>
+    <button class="cms-btn cms-btn-primary" onclick="editor.download()"><i class="fas fa-download"></i> Download</button>
+    <button class="cms-btn cms-btn-secondary" onclick="editor.undo()" id="undoBtn" disabled><i class="fas fa-undo"></i> Undo</button>
+    <button class="cms-btn cms-btn-secondary" onclick="editor.redo()" id="redoBtn" disabled><i class="fas fa-redo"></i> Redo</button>
+    <button class="cms-btn cms-btn-secondary" onclick="CMS.logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    <span class="toolbar-status" id="status">Ready</span>
+  </div>
+
+  <div class="main-tabs">
+    <button class="main-tab active" data-tab="welcome">Welcome</button>
+    <button class="main-tab" data-tab="pages">Pages</button>
+    <button class="main-tab" data-tab="nav">Nav</button>
+    <button class="main-tab" data-tab="footer">Footer</button>
+    <button class="main-tab" data-tab="settings">Settings</button>
+    <button class="main-tab" data-tab="images">Images</button>
+    <button class="main-tab" data-tab="json">JSON</button>
+  </div>
+
+  <div class="editor-container">
+    <div class="panel-overlay" onclick="closeAllPanels()"></div>
+    <div class="tab-content active" id="welcome-panel">
+      <div class="welcome-content">
+        <h1>By Quill & Blade CMS Editor <span class="version">v1.0</span></h1>
+        
+        <div class="welcome-box">
+          <h3>Quick Start</h3>
+          <ul>
+            <li>Go to the <strong>Pages</strong> tab to edit page content</li>
+            <li>Add elements by clicking items in the left panel</li>
+            <li>Click elements in the canvas to edit their properties</li>
+            <li>Use <strong>Nav</strong> tab to manage navigation items</li>
+            <li>Click <strong>Download</strong> to save your changes</li>
+          </ul>
+        </div>
+        
+        <div class="welcome-box">
+          <h3>Keyboard Shortcuts</h3>
+          <ul>
+            <li><strong>Ctrl+Z</strong> - Undo</li>
+            <li><strong>Ctrl+Y</strong> - Redo</li>
+            <li><strong>Ctrl+S</strong> - Download</li>
+          </ul>
+        </div>
+        
+        <div class="welcome-box">
+          <h3>Text Formatting</h3>
+          <ul>
+            <li><strong>Line Breaks</strong> - Press Enter in text fields</li>
+            <li><strong>Bold</strong> - Use **text**</li>
+            <li><strong>Italic</strong> - Use *text*</li>
+          </ul>
+        </div>
+        
+        <div class="welcome-box">
+          <h3>How to Create Pages</h3>
+          <ul>
+            <li><strong>Top-Level Pages</strong> (in main navigation):
+              <ul>
+                <li>Leave "Parent Page" as "-- Top Level (Nav)" when adding/editing a page</li>
+                <li>These appear in the navigation bar</li>
+              </ul>
+            </li>
+            <li><strong>Child Pages</strong> (linked from parent):
+              <ul>
+                <li>Select a parent page (e.g., "books") when adding a page</li>
+                <li>Auto-named: parent/sortOrder (e.g., "books/2", "books/3")</li>
+                <li>Shows as "↳ childname" in the Pages tab</li>
+                <li>Auto-generated "← Previous | Next →" buttons appear on the website</li>
+              </ul>
+            </li>
+            <li><strong>Use Child Pages When:</strong>
+              <ul>
+                <li>You have too much content for one page</li>
+                <li>You want multiple pages linked from a main page</li>
+                <li>Example: Books page → Books/2 → Books/3</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="pages-panel">
+      <div class="left-panel">
+        <div class="element-library">
+          <h3>Elements</h3>
+          <div class="element-item" data-type="centered-banner">Centered Banner</div>
+          <div class="element-item" data-type="split-visual-left">Split Visual Left</div>
+          <div class="element-item" data-type="split-visual-right">Split Visual Right</div>
+          <div class="element-item" data-type="centered-text">Centered Text</div>
+          <div class="element-item" data-type="centered-photo">Centered Photo</div>
+          <div class="element-item" data-type="responsive-image">Responsive Image</div>
+          <div class="element-item" data-type="card-grid">Card Grid</div>
+          <div class="element-item" data-type="timeline">Timeline</div>
+          <div class="element-item" data-type="progress-tracker">Progress Tracker</div>
+          <div class="element-item" data-type="subscribe-banner">Subscribe Banner</div>
+          <div class="element-item" data-type="newsletter-form">Newsletter Form</div>
+          <div class="element-item" data-type="contact-form">Contact Form</div>
+          <div class="element-item" data-type="spacer">Spacer</div>
+          <div class="element-item" data-type="divider">Divider</div>
+          
+          <div class="element-item" data-type="mailerlite-embed">MailerLite Embed</div>
+        </div>
+      </div>
+
+      <div class="center-panel">
+        <div class="page-tabs" id="pageTabs"></div>
+        <div class="canvas" id="canvas">
+          <div class="empty-state">Select a page to edit</div>
+        </div>
+      </div>
+
+      <div class="right-panel">
+        <div class="properties-panel" id="properties">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <h3 style="margin:0;">Properties</h3>
+            <button class="panel-close-cms-btn cms-btn cms-btn-secondary" onclick="closePropertiesPanel()" style="padding:4px 8px;">&times;</button>
+          </div>
+          <p style="color: #888; font-size: 0.85rem;">Select an element to edit</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="nav-panel">
+      <div class="tab-centered">
+        <div class="section-card">
+          <h3>Navigation Items</h3>
+          <div class="instructions-box" style="margin-bottom: 15px;">
+            <p style="margin-bottom: 8px;"><strong>Label:</strong> Text shown in the menu (e.g., "Home", "About") | <strong>Href:</strong> Page ID using # (e.g., #index, #about) or full URL for external links | <strong>Class:</strong> Optional CSS class (e.g., "button" for CTA buttons)</p>
+            <p><strong>Tip:</strong> Use up/down arrows to reorder. First item appears leftmost.</p>
+          </div>
+          <div id="navItems"></div>
+          <button class="cms-btn cms-btn-primary" onclick="editor.addNavItem()" style="margin-top: 10px;">+ Add Nav Item</button>
+        </div>
+        <div class="section-card">
+          <h3>Preview</h3>
+          <div id="navPreview" class="nav-preview"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="footer-panel">
+      <div class="tab-centered">
+        <div class="section-card">
+          <h3>Copyright</h3>
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" id="footerName" onchange="editor.updateFooter()">
+          </div>
+          <div class="form-group">
+            <label>Text</label>
+            <input type="text" id="footerText" onchange="editor.updateFooter()">
+          </div>
+          <div class="form-group">
+            <label>Link Text</label>
+            <input type="text" id="footerLinkText" onchange="editor.updateFooter()">
+          </div>
+          <div class="form-group">
+            <label>Link URL</label>
+            <input type="text" id="footerLinkUrl" onchange="editor.updateFooter()">
+          </div>
+        </div>
+        <div class="section-card">
+          <h3>Social Links</h3>
+          <div id="socialItems"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="settings-panel">
+      <div class="tab-centered">
+        <div class="section-card">
+          <h3>Site Settings</h3>
+          <div class="form-group">
+            <label>Site Title</label>
+            <input type="text" id="siteTitle" onchange="editor.updateSetting('siteTitle', this.value)">
+          </div>
+          <div class="form-group">
+            <label>Default Background</label>
+            <select id="defaultBg" onchange="editor.updateSetting('defaultBg', this.value)"></select>
+          </div>
+          <div class="form-group">
+            <label>Browser Tab Icon (Favicon)</label>
+            <select id="favicon" onchange="editor.updateSetting('favicon', this.value)"></select>
+            <small style="display: block; margin-top: 4px; color: #666;">Shows in browser tab and search results</small>
+          </div>
+        </div>
+        <div class="section-card">
+          <h3>Logo Settings</h3>
+          <div class="form-group">
+            <label>Navigation Logo Text</label>
+            <input type="text" id="logoText" oninput="editor.updateSetting('logoText', this.value)">
+          </div>
+          <div class="form-group">
+            <label>Navigation Logo Image (optional)</label>
+            <select id="logoImage" oninput="editor.updateSetting('logoImage', this.value)">
+              <option value="">-- None --</option>
+            </select>
+            <small style="display: block; margin-top: 4px; color: #666;">Shows next to the logo text in site navigation header</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="images-panel">
+      <div class="tab-centered">
+        <div class="section-card">
+          <h3>How to Upload Images</h3>
+          <div class="instructions-box">
+            <p><strong>Step 1:</strong> Manually upload your image file to the <code>/assets/images/</code> folder on your server using FTP or your hosting panel.</p>
+            <p><strong>Step 2:</strong> Click the upload area below to select your image from your computer.</p>
+            <p><strong>Step 3:</strong> The image will be added to the library and images.json will auto-download.</p>
+            <p><strong>Important:</strong> Replace the old images.json on your server with the downloaded file.</p>
+          </div>
+        </div>
+        <div class="section-card">
+          <h3>Add Image to Library</h3>
+          <div class="upload-area" onclick="document.getElementById('imageUpload').click()">
+            <input type="file" id="imageUpload" accept="image/*" style="display: none;" onchange="editor.uploadImage(this)">
+            <p>Click to select image</p>
+          </div>
+        </div>
+        <div class="section-card">
+          <h3>Image Library</h3>
+          <div class="images-grid" id="imagesGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="json-panel">
+      <div class="json-panel-container">
+        <div class="json-editors-row">
+          <div class="section-card json-editor-card">
+            <h3>config.json</h3>
+            <textarea class="json-textarea" id="jsonEditor"></textarea>
+            <div style="margin-top: 10px; display: flex; gap: 10px;">
+              <button class="cms-btn cms-btn-primary" onclick="editor.saveJson()">Save JSON</button>
+              <button class="cms-btn cms-btn-secondary" onclick="editor.formatJson()">Format</button>
+              <button class="cms-btn cms-btn-danger" onclick="editor.resetDefaults()">Reset to Defaults</button>
+            </div>
+          </div>
+          <div class="section-card json-editor-card">
+            <h3>images.json</h3>
+            <textarea class="json-textarea" id="imagesJsonEditor"></textarea>
+            <div style="margin-top: 10px; display: flex; gap: 10px;">
+              <button class="cms-btn cms-btn-primary" onclick="editor.saveImagesJson()">Save JSON</button>
+              <button class="cms-btn cms-btn-secondary" onclick="editor.formatImagesJson()">Format</button>
+              <button class="cms-btn cms-btn-secondary" onclick="editor.downloadImagesJson()"><i class="fas fa-download"></i> Download</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <h3 id="modalTitle">Add Page</h3>
+      <div id="modalBody"></div>
+      <div class="modal-actions">
+        <button class="cms-btn cms-btn-secondary" onclick="editor.closeModal()">Cancel</button>
+        <button class="cms-btn cms-btn-primary" id="modalConfirm">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load all JS as regular scripts (in dependency order) -->
+  <!-- Core dependencies first -->
+  <script src="../assets/js/form-handler.js"></script>
+  <script src="../assets/js/forms.js"></script>
+  <script src="../assets/js/elements.js"></script>
+  <!-- Application modules -->
+  <script src="../assets/js/router.js"></script>
+  <script src="../assets/js/nav.js"></script>
+  <script src="../assets/js/settings.js"></script>
+  <script src="../assets/js/footer.js"></script>
+  <script src="../assets/js/pages.js"></script>
+  <script src="../assets/js/utils.js"></script>
+  <script src="../assets/js/turnstile.js"></script>
+  <!-- Cloudflare Turnstile API (for CMS login protection) -->
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <!-- CMS-specific modules -->
+  <script src="assets/js/index.js" type="module"></script>
+
+  <!-- canvas-detector stays separate -->
+  <script src="assets/js/canvas-detector.js"></script>
+
+  <!-- Preview Modal -->
+  <div id="preview-modal" class="preview-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;z-index:9999;background:#fff;">
+    <button class="preview-close-btn" onclick="closePreview()" style="position:absolute;top:15px;right:20px;z-index:10000;background:#5b0a14;border:2px solid #fff;border-radius:8px;color:#fff;font-size:14px;cursor:pointer;padding:8px 16px;font-weight:600;transition:background 0.2s;">Exit Preview</button>
+    <div class="preview-body" id="preview-body" style="width:100%;height:100%;overflow:hidden;"></div>
+  </div>
+
+
+</div>
+</body>
+</html>
